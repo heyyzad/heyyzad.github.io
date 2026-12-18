@@ -242,6 +242,30 @@ test.describe('top strip', () => {
   });
 });
 
+test.describe('entrance', () => {
+  const entrance = (page: Page) =>
+    page.evaluate(() => {
+      const v = document.querySelector('.viewer')!;
+      return { name: getComputedStyle(v).animationName, opacity: getComputedStyle(v).opacity };
+    });
+
+  test('a fresh load shows the page at once, so it paints before the scripts run', async ({ page }) => {
+    await page.goto('work/server-care/', { waitUntil: 'commit' });
+    await page.waitForSelector('.viewer', { state: 'attached' });
+    expect(await entrance(page)).toEqual({ name: 'none', opacity: '1' });
+    await live(page);
+    expect((await entrance(page)).name).toBe('none');
+  });
+
+  test('arriving from the home page plays the short entrance', async ({ page }) => {
+    await page.goto('./');
+    await settle(page);
+    await page.click('#more-server-care a.row-b');
+    await page.waitForSelector('.viewer', { state: 'attached' });
+    expect((await entrance(page)).name).toBe('vIn');
+  });
+});
+
 test('desktop and phone captures, and page tabs, switch the picture', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('work/tingkap-travel/');
@@ -267,4 +291,17 @@ test('the two-server demo moves the machines and back', async ({ page }) => {
   await expect(page.locator('#vmCap')).toHaveText(/Server A is down/);
   await page.click('.vm-btn');
   expect(await inB()).toBe(3);
+});
+
+test('the first phone capture, the largest thing on a phone, loads at once and first', async ({ page }) => {
+  await page.goto('work/tingkap-travel/');
+  const loading = (dev: string) =>
+    page.locator(`.v-cap[data-for="${dev}"] .v-page img`).evaluateAll((imgs) =>
+      imgs.map((i) => `${i.getAttribute('loading')}/${i.getAttribute('fetchpriority') ?? 'auto'}`),
+    );
+  const phone = await loading('m');
+  expect(phone[0]).toBe('eager/high');
+  expect(phone.slice(1).every((l) => l === 'lazy/auto')).toBe(true);
+  // The desktop capture stays lazy: on a phone it is hidden and must not be fetched.
+  expect((await loading('d')).every((l) => l === 'lazy/auto')).toBe(true);
 });

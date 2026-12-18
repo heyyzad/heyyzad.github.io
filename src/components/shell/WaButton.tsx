@@ -17,10 +17,11 @@ export function WaButton({ locale, size, topic }: Props) {
     );
   }
   return (
-    <a className={size === 'compact' ? 'bar-wa wa-compact' : 'bar-wa'} href={href} target="_blank" rel="noopener" aria-label={UI.waAria[locale]}>
+    <a className={size === 'compact' ? 'bar-wa wa-compact' : 'bar-wa'} href={href} target="_blank" rel="noopener">
       <i className="wa-dot" aria-hidden="true" />
       <span className="wa-l">{UI.waTalk[locale]}</span>
       <span className="wa-s">{UI.waChat[locale]}</span>
+      <span className="sr"> {UI.waOn[locale]}</span>
       <ArrowUpRight className="wa-a" />
     </a>
   );

@@ -13,7 +13,9 @@
 .world,.far{ inset:0 }
 .name-wrap{ position:absolute; left:50%; top:9%; transform:translateX(-50%); transform-style:preserve-3d; font:900 44vw/.8 var(--display); text-transform:uppercase; letter-spacing:-.005em; white-space:nowrap; pointer-events:none }
 .name{ position:relative; margin:0; font:inherit; letter-spacing:inherit }
-.echo{ position:absolute; left:0; top:0; color:var(--tint); color:color-mix(in srgb,var(--tint),var(--fg) var(--echo-k,0%)); -webkit-text-fill-color:transparent; -webkit-text-stroke:1.5px currentColor; opacity:0; will-change:transform,opacity }
+.echo{ position:absolute; left:0; top:0; color:var(--tint); color:color-mix(in srgb,var(--tint),var(--fg) var(--echo-k,0%)); -webkit-text-fill-color:transparent; -webkit-text-stroke:1.5px currentColor; opacity:.01; will-change:transform,opacity }
+/* .01, not 0: the echoes then paint with the page (unseen), so the browser does not count
+   them as the largest paint later, when the ring script fades them in. */
 .echo span{ display:inline-block; padding:.05em 0; margin:-.05em 0; vertical-align:top }
 .name .l{ display:inline-block; overflow:hidden; padding:.05em 0; margin:-.05em 0; vertical-align:top }
 .name b{ display:inline-block; font-weight:inherit; transform:translateY(112%); animation:rise 1s cubic-bezier(.16,.9,.2,1) forwards; animation-delay:calc(var(--i) * 75ms + 180ms) }

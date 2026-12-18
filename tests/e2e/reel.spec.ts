@@ -83,7 +83,7 @@ test.describe('work reel, desktop', () => {
     await page.click('#reelTicks button:nth-child(4)');
     await page.waitForFunction(() => document.querySelectorAll('.set')[3].classList.contains('is-on'));
     expect((await current(page)).name).toBe('Global Wakaf');
-    await expect(page.locator('#reelTicks button').nth(3)).toHaveAttribute('aria-label', 'Show Global Wakaf');
+    await expect(page.locator('#reelTicks button').nth(3)).toHaveAttribute('aria-label', '04 Global Wakaf');
     await page.click('#reelOpen');
     await expect(page).toHaveURL(/\/work\/global-wakaf\/$/);
   });

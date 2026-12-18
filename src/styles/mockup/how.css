@@ -5,7 +5,8 @@
 .steps-line i{ position:absolute; inset:0; background:var(--fg); transform-origin:50% 0; transform:scaleY(var(--p,0)) }
 .steps{ list-style:none; margin:0; padding:0; display:grid; gap:34px }
 .step{ position:relative; transition:opacity .5s }
-.js .step{ opacity:.55 }
+/* Steps not reached yet stay readable (4.5:1 in both themes); the filled marker shows the current one. */
+.js .step{ opacity:.85 }
 .js .step.on{ opacity:1 }
 .step::before{ content:""; position:absolute; left:-30px; top:1px; box-sizing:border-box; width:14px; height:14px; background:var(--bg); border:2px solid var(--mute); transition:background .4s,border-color .4s }
 .step.on::before{ background:var(--fg); border-color:var(--fg) }

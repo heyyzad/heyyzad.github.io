@@ -11,7 +11,6 @@ export const UI = {
   capAlt: { en: 'Capture of the page: ', ms: 'Tangkapan halaman: ' },
   toLight: { en: 'Switch to light mode', ms: 'Tukar ke mod cerah' },
   toDark: { en: 'Switch to dark mode', ms: 'Tukar ke mod gelap' },
-  goTo: { en: 'Show ', ms: 'Tunjuk ' },
   who: {
     en: 'Freelance software and infrastructure, Subang Jaya',
     ms: 'Freelance perisian dan infrastruktur, Subang Jaya',
@@ -161,6 +160,8 @@ export const UI = {
   },
   nfHome: { en: 'Go to the home page', ms: 'Ke laman utama' },
   waAria: { en: 'Chat on WhatsApp', ms: 'Sembang di WhatsApp' },
+  /** Read after the WhatsApp button's visible word, so its name starts with what it shows. */
+  waOn: { en: 'on WhatsApp', ms: 'di WhatsApp' },
   prevSite: { en: 'Previous site', ms: 'Laman sebelum' },
   nextSite: { en: 'Next site', ms: 'Laman seterusnya' },
   close: { en: 'Close', ms: 'Tutup' },

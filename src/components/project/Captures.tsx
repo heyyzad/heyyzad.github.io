@@ -36,7 +36,16 @@ export function Captures({ pages, name, link, labels }: { pages: CapturePage[]; 
         <div className="v-cap" data-for={d} key={d}>
           <div className="v-page">
             {p[d].files.map((s, k) => (
-              <Picture key={s.f} file={s.f} width={WIDTH[d]} height={s.h} alt={k ? '' : `${labels.alt}${name}, ${p.label}`} />
+              <Picture
+                key={s.f}
+                file={s.f}
+                width={WIDTH[d]}
+                height={s.h}
+                alt={k ? '' : `${labels.alt}${name}, ${p.label}`}
+                // The first phone slice is the largest paint on phones. The desktop one stays lazy:
+                // phones hide it, and an eager picture is fetched even when hidden.
+                priority={d === 'm' && k === 0}
+              />
             ))}
           </div>
           <p className="v-end">

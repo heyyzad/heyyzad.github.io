@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import zlib from 'node:zlib';
 
 const port = Number(process.argv[2] ?? 4173);
 const root = path.resolve(process.argv[3] ?? 'out');
@@ -36,7 +37,14 @@ http
     const file = resolve(urlPath);
     const status = file ? 200 : 404;
     const body = file ?? path.join(root, '404.html');
-    res.writeHead(status, { 'content-type': TYPES[path.extname(body)] ?? 'application/octet-stream' });
+    const type = TYPES[path.extname(body)] ?? 'application/octet-stream';
+    // Like GitHub Pages: text is sent gzipped when the browser accepts it (pictures are compressed already).
+    if (/^(text|application\/(json|xml)|image\/svg)/.test(type) && /\bgzip\b/.test(req.headers['accept-encoding'] ?? '')) {
+      res.writeHead(status, { 'content-type': type, 'content-encoding': 'gzip', vary: 'Accept-Encoding' });
+      fs.createReadStream(body).pipe(zlib.createGzip()).pipe(res);
+      return;
+    }
+    res.writeHead(status, { 'content-type': type });
     fs.createReadStream(body).pipe(res);
   })
   .listen(port, () => console.log(`serving ${root} at http://localhost:${port}${base}/`));

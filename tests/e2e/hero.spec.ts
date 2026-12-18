@@ -141,3 +141,37 @@ test('in Malay the hero speaks Malay', async ({ page }) => {
   await expect(page.locator('#capKind')).toHaveText('Laman web agensi pelancongan');
   await expect(page.locator('#openTop')).toHaveAttribute('href', /\/ms\/work\/tingkap-travel\/$/);
 });
+
+for (const locale of ['en', 'ms'] as const) {
+  for (const width of [390, 1440]) {
+    test(`${locale} ${width}: the largest paint does not wait for the ring script`, async ({ page }) => {
+      await page.setViewportSize({ width, height: width < 900 ? 844 : 900 });
+      await page.addInitScript(() => {
+        const w = window as unknown as { lcp: { t: number; echo: boolean }[]; liveAt: number };
+        w.lcp = [];
+        w.liveAt = Infinity;
+        new PerformanceObserver((list) =>
+          list.getEntries().forEach((e) => {
+            const el = (e as PerformanceEntry & { element: Element | null }).element;
+            w.lcp.push({ t: e.startTime, echo: !!el?.closest('.echo') });
+          }),
+        ).observe({ type: 'largest-contentful-paint', buffered: true });
+        // The moment the ring script takes over the hero.
+        new MutationObserver(() => {
+          if (w.liveAt === Infinity && document.querySelector('.hero.is-live')) w.liveAt = performance.now();
+        }).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      });
+      await page.goto(locale === 'ms' ? 'ms/' : './');
+      await settle(page);
+      await page.waitForTimeout(2500);
+      const { lcp, liveAt } = await page.evaluate(() => {
+        const w = window as unknown as { lcp: { t: number; echo: boolean }[]; liveAt: number };
+        return { lcp: w.lcp, liveAt: w.liveAt };
+      });
+      expect(lcp.length).toBeGreaterThan(0);
+      const last = lcp[lcp.length - 1];
+      const what = last.echo ? 'a name echo' : 'page content';
+      expect(last.t, `largest paint (${what}) at ${Math.round(last.t)}ms, ring live at ${Math.round(liveAt)}ms`).toBeLessThanOrEqual(liveAt);
+    });
+  }
+}

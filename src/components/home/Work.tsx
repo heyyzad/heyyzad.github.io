@@ -19,5 +19,5 @@ export function Work({ locale }: { locale: Locale }) {
     card: p.pictures.card,
     wide: p.pictures.wide,
   }));
-  return <WorkReel items={items} labels={{ section: UI.workLabel[locale], goTo: UI.goTo[locale], explore: UI.workExplore[locale] }} />;
+  return <WorkReel items={items} labels={{ section: UI.workLabel[locale], explore: UI.workExplore[locale] }} />;
 }

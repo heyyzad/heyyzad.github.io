@@ -26,7 +26,7 @@ export type ReelItem = {
   wide: string;
 };
 
-export type ReelLabels = { section: string; goTo: string; explore: string };
+export type ReelLabels = { section: string; explore: string };
 
 const lift = (els: Iterable<Element>, ms: number, from = '60%') => {
   for (const el of els)
@@ -89,7 +89,7 @@ export function WorkReel({ items, labels }: { items: ReelItem[]; labels: ReelLab
                 <button
                   type="button"
                   key={it.href}
-                  aria-label={labels.goTo + it.name}
+                  aria-label={`${pad2(i + 1)} ${it.name}`}
                   aria-current={i === active ? 'true' : undefined}
                   onClick={() => reel.current?.go(i)}
                 >

@@ -9,6 +9,8 @@ type Props = {
   width?: number;
   height?: number;
   eager?: boolean;
+  /** The largest thing on first view: load at once, ahead of other pictures. */
+  priority?: boolean;
   /** Class for the <img> itself. */
   imgClass?: string;
 };
@@ -18,7 +20,7 @@ type Props = {
  * cannot swap the file by screen width, and the site is exported with
  * unoptimized images anyway.
  */
-export function Picture({ file, wide, alt = '', width, height, eager = false, imgClass }: Props) {
+export function Picture({ file, wide, alt = '', width, height, eager = false, priority = false, imgClass }: Props) {
   return (
     <picture>
       {wide && <source media="(min-width:900px)" srcSet={imageSrc(wide)} />}
@@ -28,7 +30,8 @@ export function Picture({ file, wide, alt = '', width, height, eager = false, im
         alt={alt}
         width={width}
         height={height}
-        loading={eager ? 'eager' : 'lazy'}
+        loading={eager || priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : undefined}
         decoding="async"
         draggable={false}
       />

@@ -6,7 +6,8 @@
 /* a real test run, shortened, as text */
 .run-l{ margin:0; padding:12px 14px; border:1px solid var(--edge); background:var(--soft); font:400 11.5px/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; color:var(--fg) }
 .run-l > span{ display:block }
-.run-l b{ font-weight:500; color:var(--live) }
+/* --live-text: the live green, dark enough for text on the light theme (4.5:1). */
+.run-l b{ font-weight:500; color:var(--live-text) }
 .run-l .r-cmd,.run-l .r-sec{ color:var(--mute) }
 .run-l .r-end{ margin-top:6px; font-weight:500 }
 .run-note{ margin:8px 0 0; font-size:13px; line-height:1.45; color:var(--mute) }
