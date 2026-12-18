@@ -7,7 +7,8 @@
     "build": "next build && node scripts/fix-export.mjs",
     "lint": "eslint",
     "test": "vitest run tests/unit",
-    "test:build": "node scripts/build-both.mjs && vitest run tests/build"
+    "test:build": "node scripts/build-both.mjs && vitest run tests/build",
+    "test:perf": "playwright test -c playwright.perf.config.ts"
   },
   "dependencies": {
     "next": "16.5.3",

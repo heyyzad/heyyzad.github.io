@@ -113,7 +113,7 @@ export function HeroRing({ items, labels, fullName }: { items: HeroItem[]; label
             {items.map((it, i) => (
               <div className="o-card" data-i={i} key={it.href}>
                 <div className="o-scr">
-                  <Picture file={it.card} wide={it.wide} eager={i < 2} />
+                  <Picture file={it.card} wide={it.wide} eager />
                   <i className="o-shade" />
                   <i className="o-sheen" />
                 </div>

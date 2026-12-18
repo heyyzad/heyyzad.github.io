@@ -150,19 +150,21 @@ export class HomeScroll {
     });
   }
 
-  /** Writes the new colour on the hidden glow layer, then cross-fades to it. */
+  /** Writes the new colour on the hidden glow layers (page background and reel), then cross-fades to them. */
   private paintTint() {
     const s = this.section;
     const color = s === 'top' ? homeState.heroTint : s === 'work' ? homeState.reelTint : SECTION_TINT[s];
     if (color === this.tint) return;
     this.tint = color;
-    const layers = document.querySelectorAll<HTMLElement>('#bg .tl');
-    if (!layers.length) return;
-    const next = layers[0].classList.contains('on') ? '1' : '0';
-    layers.forEach((l) => {
-      if (l.dataset.l === next) l.style.setProperty('--tint', color);
-      l.classList.toggle('on', l.dataset.l === next);
-    });
+    for (const host of ['#bg', '#reelView']) {
+      const layers = document.querySelectorAll<HTMLElement>(`${host} .tl`);
+      if (!layers.length) continue;
+      const next = layers[0].classList.contains('on') ? '1' : '0';
+      layers.forEach((l) => {
+        if (l.dataset.l === next) l.style.setProperty('--tint', color);
+        l.classList.toggle('on', l.dataset.l === next);
+      });
+    }
   }
 
   destroy() {

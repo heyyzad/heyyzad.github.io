@@ -16,7 +16,7 @@ import { HowItGoes } from './HowItGoes';
 import { InternalRows } from './InternalRows';
 import { Ribbons } from './Ribbons';
 import { WhatIDo } from './WhatIDo';
-import { WorkReel } from './WorkReel';
+import { Work } from './Work';
 
 /** The home page, the same for both languages. */
 export function Home({ locale }: { locale: Locale }) {
@@ -38,7 +38,7 @@ export function Home({ locale }: { locale: Locale }) {
         <p className="sr">{UI.srTools[locale]}</p>
         <p className="sr">{UI.srSkills[locale]}</p>
         <WhatIDo locale={locale} />
-        <WorkReel locale={locale} />
+        <Work locale={locale} />
         <InternalRows locale={locale} />
         <HowItGoes locale={locale} />
         <Faq locale={locale} />

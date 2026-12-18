@@ -9,6 +9,8 @@ type Props = {
   width?: number;
   height?: number;
   eager?: boolean;
+  /** Class for the <img> itself. */
+  imgClass?: string;
 };
 
 /**
@@ -16,11 +18,12 @@ type Props = {
  * cannot swap the file by screen width, and the site is exported with
  * unoptimized images anyway.
  */
-export function Picture({ file, wide, alt = '', width, height, eager = false }: Props) {
+export function Picture({ file, wide, alt = '', width, height, eager = false, imgClass }: Props) {
   return (
     <picture>
       {wide && <source media="(min-width:900px)" srcSet={imageSrc(wide)} />}
       <img
+        className={imgClass}
         src={imageSrc(file)}
         alt={alt}
         width={width}

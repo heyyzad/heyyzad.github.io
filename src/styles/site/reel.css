@@ -1,0 +1,2 @@
+/* Without scripts the reel cannot turn: show the first project's screens. */
+.reel:not(.is-live) .set:first-of-type{ visibility:visible }

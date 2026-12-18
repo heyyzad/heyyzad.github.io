@@ -10,6 +10,7 @@
 @import './site/shell.css';
 @import './site/hero.css';
 @import './site/home.css';
+@import './site/reel.css';
 
 /* The mockup's colour and type tokens, exposed to Tailwind utilities (bg-bg, text-mute, font-display ...). */
 @theme inline {

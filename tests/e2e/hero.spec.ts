@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { settle } from './settle';
 
 /** Waits until the front device faces the viewer and nothing is gliding (ported from the mockup's checks). */
 async function ringRest(page: Page, first = 400) {
@@ -121,7 +122,7 @@ test.describe('hero ring, reduced motion', () => {
 
   test('nothing moves after load, and the arrows still work', async ({ page }) => {
     await page.goto('./');
-    await page.waitForTimeout(800);
+    await settle(page);
     const a = await page.locator('#top').screenshot();
     await page.waitForTimeout(2000);
     const b = await page.locator('#top').screenshot();
