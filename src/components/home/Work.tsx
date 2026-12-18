@@ -7,6 +7,7 @@ import { type ReelItem, WorkReel } from './WorkReel';
 /** Section "Work", with its six public projects prepared in the page's language. */
 export function Work({ locale }: { locale: Locale }) {
   const items: ReelItem[] = PROJECTS.filter((p): p is PublicProject => p.type === 'public').map((p) => ({
+    slug: p.slug,
     href: projectHref(p.slug, locale),
     name: projectName(p, locale),
     kind: p.kind[locale],

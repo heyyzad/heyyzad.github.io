@@ -8,6 +8,7 @@ import { Picture } from '@/components/Picture';
 import type { Status } from '@/content/types';
 import { pad2 } from '@/lib/format';
 import { prefersReducedMotion } from '@/lib/media';
+import { leaveHome } from '@/lib/return-home';
 import { updateHome } from './home-state';
 import { Orbit } from './orbit';
 
@@ -41,7 +42,10 @@ export function HeroRing({ items, labels, fullName }: { items: HeroItem[]; label
   useEffect(() => {
     const o = new Orbit(root.current!, items.length, { reduced: prefersReducedMotion() });
     o.onFront = setFront;
-    o.onOpen = (i) => router.push(items[i].href);
+    o.onOpen = (i) => {
+      leaveHome(scrollY);
+      router.push(items[i].href);
+    };
     orbit.current = o;
     return () => {
       o.destroy();

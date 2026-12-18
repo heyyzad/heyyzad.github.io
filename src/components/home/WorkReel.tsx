@@ -8,10 +8,12 @@ import { Picture } from '@/components/Picture';
 import type { Status } from '@/content/types';
 import { pad2 } from '@/lib/format';
 import { prefersReducedMotion } from '@/lib/media';
+import { leaveHome } from '@/lib/return-home';
 import { updateHome } from './home-state';
 import { fitName, Reel } from './reel';
 
 export type ReelItem = {
+  slug: string;
   href: string;
   name: string;
   kind: string;
@@ -72,6 +74,10 @@ export function WorkReel({ items, labels }: { items: ReelItem[]; labels: ReelLab
 
   return (
     <section className="reel" id="work" aria-label={labels.section} ref={section} style={{ '--n': items.length } as CSSProperties}>
+      {/* Where #work-<slug> lands: the scroll position at which that project is in front. */}
+      {items.map((it, i) => (
+        <span className="reel-at" id={`work-${it.slug}`} style={{ '--k': i } as CSSProperties} key={it.slug} />
+      ))}
       <div className="reel-stage" id="reelStage">
         <div className="reel-head" id="reelHead">
           <div className="reel-top">
@@ -104,7 +110,10 @@ export function WorkReel({ items, labels }: { items: ReelItem[]; labels: ReelLab
         </div>
 
         {/* A click on the screens is a shortcut for the button below, which is the keyboard path. */}
-        <div className="reel-view" id="reelView" onClick={() => router.push(item.href)}>
+        <div className="reel-view" id="reelView" onClick={() => {
+            leaveHome(scrollY);
+            router.push(item.href);
+          }}>
           <i className="tl reel-glow" data-l="0" />
           <i className="tl reel-glow" data-l="1" />
           <span className="reel-ghost" aria-hidden="true">

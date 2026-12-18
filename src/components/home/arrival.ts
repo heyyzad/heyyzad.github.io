@@ -1,0 +1,33 @@
+// Arriving on the home page and leaving it for a project.
+// Arriving: back where the visitor left (Close or Back from a project), or at
+// the project the address names (#work-<slug> in the reel, #more-<slug> in
+// Internal systems). Leaving: remember the scroll position for the return.
+
+import { leaveHome, takeReturn } from '@/lib/return-home';
+
+const PROJECT = /\/work\/[^/]+\/$/;
+const PLACE = /^#(work|more)-[a-z0-9-]+$/;
+
+export function startArrival(): () => void {
+  let frame = 0;
+  const y = takeReturn();
+  if (y !== null) {
+    frame = requestAnimationFrame(() => scrollTo({ top: y, behavior: 'instant' }));
+  } else if (PLACE.test(location.hash)) {
+    const go = () => document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    go();
+    // Fonts change the height of everything above; land again once they are in.
+    document.fonts?.ready.then(go);
+  }
+
+  const onClick = (e: MouseEvent) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[href]');
+    if (a && a.target !== '_blank' && PROJECT.test(new URL(a.href).pathname)) leaveHome(scrollY);
+  };
+  document.addEventListener('click', onClick, true);
+  return () => {
+    cancelAnimationFrame(frame);
+    document.removeEventListener('click', onClick, true);
+  };
+}

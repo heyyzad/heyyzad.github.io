@@ -14,7 +14,7 @@
 .v-case{ width:100%; height:100%; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; background:var(--bg) }
 .c-in{ max-width:780px; margin:0 auto; padding:4px 16px 36px }
 .c-head{ padding:22px 0 18px; border-bottom:1px solid var(--line) }
-.c-head h2{ margin:0; font:900 clamp(40px,12.5vw,58px)/.88 var(--display); text-transform:uppercase }
+.c-head .v-name{ margin:0; font:900 clamp(40px,12.5vw,58px)/.88 var(--display); text-transform:uppercase }
 .c-head p{ margin:10px 0 0; font-size:14.5px; color:var(--mute) }
 .viewer.is-priv .v-id{ visibility:hidden }
 .c-h{ margin:26px 0 14px; font:500 11px/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--mute) }
@@ -27,7 +27,7 @@
 .flow-s:last-child{ padding-bottom:0 }
 .flow-n{ position:relative; z-index:1; display:grid; place-items:center; width:36px; height:36px; background:var(--bg); border:1px solid var(--fg); font:500 12px/1 var(--mono); animation:flowlit calc(var(--n,4) * 1.4s) linear infinite; animation-delay:calc(var(--i) * 1.4s * .88) }
 @keyframes flowlit{ 0%,9%{ background:var(--fg); color:var(--bg) } 16%,100%{ background:var(--bg); color:var(--fg) } }
-.flow-s h4{ margin:3px 0 5px; font:900 30px/.9 var(--display); text-transform:uppercase }
+.flow-s h3{ margin:3px 0 5px; font:900 30px/.9 var(--display); text-transform:uppercase }
 .flow-s p{ margin:0; max-width:34em; font-size:15px; line-height:1.45 }
 .c-vis .vm-wrap{ max-width:460px }
 .tg{ max-width:400px; border:1px solid var(--edge) }
@@ -70,7 +70,7 @@
   .flow-n{ width:44px; height:44px; font-size:13px }
   .flow-l::before{ left:21px; top:22px }
   .flow-l::after{ left:18px }
-  .flow-s h4{ margin-top:4px; font-size:42px }
+  .flow-s h3{ margin-top:4px; font-size:42px }
   .flow-s p{ font-size:16.5px }
 }
 @media (prefers-reduced-motion:reduce){

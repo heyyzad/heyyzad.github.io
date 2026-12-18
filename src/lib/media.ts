@@ -18,3 +18,14 @@ export function useMedia(query: string): boolean {
 export const WIDE = '(min-width:900px)';
 
 export const prefersReducedMotion = (): boolean => matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const never = () => () => {};
+
+/** False in the server's HTML and during hydration, true once the page's scripts run. */
+export function useHydrated(): boolean {
+  return useSyncExternalStore(
+    never,
+    () => true,
+    () => false,
+  );
+}

@@ -43,3 +43,7 @@ next-env.d.ts
 # exports for the two base paths
 /out-base/
 /out-root/
+
+# test output
+/test-results/
+/playwright-report/

@@ -19,7 +19,7 @@ export function InternalRows({ locale }: { locale: Locale }) {
       <p className="grp-d">{UI.moreIntro[locale]}</p>
       <ol className="rows" id="rowsPriv">
         {internal.map((p, i) => (
-          <li key={p.slug} className="row" style={{ '--k': i % 4 } as React.CSSProperties}>
+          <li key={p.slug} id={`more-${p.slug}`} className="row" style={{ '--k': i % 4 } as React.CSSProperties}>
             <Link className="row-b" href={projectHref(p.slug, locale)} prefetch={false}>
               <span className="row-n">{pad2(first + i + 1)}</span>
               <span className="row-main">

@@ -141,6 +141,7 @@ export const UI = {
   backTop: { en: 'Back to top', ms: 'Ke atas' },
   menuStart: { en: 'Start', ms: 'Mula' },
   fabChatOn: { en: 'Chat on', ms: 'Sembang di' },
+  screenSize: { en: 'Screen size', ms: 'Saiz skrin' },
   devDesktop: { en: 'Desktop', ms: 'Desktop' },
   devPhone: { en: 'Phone', ms: 'Telefon' },
   liveSite: { en: 'Live site', ms: 'Laman sebenar' },

@@ -27,16 +27,16 @@ test.describe('the address decides the language', () => {
     await page.waitForTimeout(1500);
     expect(page.url()).toBe(url);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
-    await expect(page.locator('.lang a[aria-current="page"]')).toHaveText('BM');
+    await expect(page.locator('.lang:visible a[aria-current="page"]')).toHaveText('BM');
     await expect(page.locator('.v-close')).toHaveAttribute('aria-label', 'Tutup');
   });
 });
 
 test('language switch goes to the twin page', async ({ page }) => {
   await page.goto('work/tradax/');
-  await page.locator('.lang a[hreflang="ms"]').click();
+  await page.locator('.lang:visible a[hreflang="ms"]').click();
   await expect(page).toHaveURL(/\/ms\/work\/tradax\/$/);
-  await page.locator('.lang a[hreflang="en"]').click();
+  await page.locator('.lang:visible a[hreflang="en"]').click();
   // A plain /work\/tradax\/$/ would already match the Malay address, before the click lands.
   await expect(page).toHaveURL((u) => u.pathname.endsWith('/work/tradax/') && !u.pathname.includes('/ms/'));
 });
@@ -63,7 +63,8 @@ test('WhatsApp links use the number and are big enough to tap', async ({ page })
     expect(hrefs.length).toBeGreaterThan(0);
     expect(hrefs.filter((h) => !h.startsWith('https://wa.me/601156431284'))).toEqual([]);
     for (const sel of buttons) {
-      const box = await page.locator(sel).evaluate((el) => el.getBoundingClientRect().toJSON());
+      // Layout size: the project page's 0.32s entrance briefly scales everything to 97%.
+      const box = await page.locator(sel).evaluate((el: HTMLElement) => ({ width: el.offsetWidth, height: el.offsetHeight }));
       expect(box.width, sel).toBeGreaterThanOrEqual(40);
       expect(box.height, sel).toBeGreaterThanOrEqual(40);
     }
