@@ -1,10 +1,16 @@
-export const dynamicParams = false;
+import { ProjectPage } from '@/components/project/ProjectPage';
+import { projectParams } from '@/lib/paths';
+import { pageMetadata } from '@/lib/seo';
 
-export function generateStaticParams() {
-  return [{ slug: 'server-care' }];
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+export const generateStaticParams = projectParams;
+
+export async function generateMetadata({ params }: Props) {
+  return pageMetadata({ locale: 'en', slug: (await params).slug });
 }
 
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  return <main>{slug}</main>;
+export default async function Page({ params }: Props) {
+  return <ProjectPage locale="en" slug={(await params).slug} />;
 }
