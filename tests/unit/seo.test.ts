@@ -33,18 +33,21 @@ describe('page metadata', () => {
   });
 });
 
+/** Reads a dotted path out of structured data. */
+const get = (o: object, path: string): unknown =>
+  path.split('.').reduce<unknown>((v, k) => (v as Record<string, unknown> | undefined)?.[k], o);
+
 describe('structured data', () => {
   it('describes the person, in Subang Jaya, with GitHub and LinkedIn', () => {
-    const p = personLd() as Record<string, any>;
-    expect(p.name).toBe('Haizad Hamsi');
-    expect(p.address.addressLocality).toBe('Subang Jaya');
-    expect(p.sameAs).toEqual(expect.arrayContaining(['https://github.com/heyyzad', 'https://www.linkedin.com/in/haizadhamsi/']));
+    const p = personLd();
+    expect(get(p, 'name')).toBe('Haizad Hamsi');
+    expect(get(p, 'address.addressLocality')).toBe('Subang Jaya');
+    expect(get(p, 'sameAs')).toEqual(expect.arrayContaining(['https://github.com/heyyzad', 'https://www.linkedin.com/in/haizadhamsi/']));
   });
 
   it('describes the site, every project and the questions', () => {
-    expect((websiteLd() as Record<string, any>).url).toBe(env.siteUrl);
-    const ld = projectLd(PROJECTS[0], 'ms') as Record<string, any>;
-    expect(ld.url).toBe(env.siteUrl + 'ms/work/tingkap-travel/');
-    expect((faqLd('ms') as Record<string, any>).mainEntity).toHaveLength(4);
+    expect(get(websiteLd(), 'url')).toBe(env.siteUrl);
+    expect(get(projectLd(PROJECTS[0], 'ms'), 'url')).toBe(env.siteUrl + 'ms/work/tingkap-travel/');
+    expect(get(faqLd('ms'), 'mainEntity')).toHaveLength(4);
   });
 });
