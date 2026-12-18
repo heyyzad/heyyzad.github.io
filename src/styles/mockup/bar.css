@@ -1,0 +1,18 @@
+/* ---------- top bar ---------- */
+.bar{ position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:10px; height:var(--bar); padding:0 16px; background:var(--bg); border-bottom:1px solid var(--line); font-size:13px }
+.bar-who{ flex:0 1 auto; display:inline-flex; align-items:center; gap:8px; min-width:0; height:40px; margin:0 0 0 -6px; padding:0 6px; background:none; border:0; color:var(--fg); font:500 13px/1 var(--text); white-space:nowrap; cursor:pointer }
+.bar-who svg{ flex:none }
+#barLabel{ overflow:hidden; text-overflow:ellipsis; line-height:1.5 }
+.bar-nav{ display:none }
+.bar-prog{ position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--fg); transform:scaleX(0); transform-origin:0 50%; pointer-events:none }
+.bar-end{ display:flex; align-items:center; gap:6px; flex:none; margin-left:auto }
+.lang{ display:flex }
+/* the switch is a link to the same page in the other language */
+.lang a{ display:inline-flex; align-items:center; justify-content:center; height:40px; min-width:32px; padding:0 5px; color:var(--mute); font:500 13px var(--text); text-decoration:none }
+.lang a[aria-current="page"]{ color:var(--fg); text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1.5px }
+.theme{ display:grid; place-items:center; width:40px; height:40px; background:none; border:0; color:var(--fg); cursor:pointer }
+.theme svg{ grid-area:1/1; transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .3s }
+/* keyed on the page theme, so the right icon shows before scripts run */
+:root[data-theme="dark"] .theme .i-moon,:root[data-theme="light"] .theme .i-sun{ opacity:0; transform:rotate(90deg) scale(.4) }
+.bar-wa{ position:relative; display:inline-flex; align-items:center; gap:8px; height:40px; margin-left:4px; padding:0 12px; border:3px solid var(--bg); background:var(--fg); color:var(--bg); font:600 13px/1 var(--text); text-decoration:none; white-space:nowrap; transition:color .25s }
+.bar-wa .wa-l,.bar-wa .wa-a{ display:none }

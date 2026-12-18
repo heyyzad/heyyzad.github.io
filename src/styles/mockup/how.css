@@ -1,0 +1,14 @@
+/* ---------- how it goes ---------- */
+.how{ padding:64px 16px 30px }
+.steps-wrap{ position:relative; margin-top:26px; padding-left:30px }
+.steps-line{ position:absolute; left:6px; top:8px; bottom:8px; width:2px; background:var(--line) }
+.steps-line i{ position:absolute; inset:0; background:var(--fg); transform-origin:50% 0; transform:scaleY(var(--p,0)) }
+.steps{ list-style:none; margin:0; padding:0; display:grid; gap:34px }
+.step{ position:relative; transition:opacity .5s }
+.js .step{ opacity:.55 }
+.js .step.on{ opacity:1 }
+.step::before{ content:""; position:absolute; left:-30px; top:1px; box-sizing:border-box; width:14px; height:14px; background:var(--bg); border:2px solid var(--mute); transition:background .4s,border-color .4s }
+.step.on::before{ background:var(--fg); border-color:var(--fg) }
+.step-n{ display:block; font:500 12px/1.3 var(--mono); color:var(--mute) }
+.step h3{ margin:8px 0 8px; font:900 clamp(46px,14vw,76px)/.84 var(--display); text-transform:uppercase }
+.step p{ max-width:30em; margin:0; font-size:15.5px; line-height:1.45 }

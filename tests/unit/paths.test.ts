@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { PROJECTS } from '@/content/projects';
 import { env } from '@/lib/env';
-import { OLD_KEYS, absoluteUrl, homeHref, projectHref, twinHref } from '@/lib/paths';
+import { OLD_KEYS } from '@/lib/pages';
+import { absoluteUrl, homeHref, projectHref, twinHref } from '@/lib/paths';
 import { waHref } from '@/lib/wa';
 
 describe('paths', () => {

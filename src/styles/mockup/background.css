@@ -1,0 +1,28 @@
+/* ================= round 4: living background, depth, how it goes, menu ================= */
+@property --tint{ syntax:'<color>'; inherits:true; initial-value:#3D6FD9 }
+:root{ --tint:#3D6FD9 }
+/* a colour change is a cross-fade between two layers, so only these layers are touched */
+.tl{ opacity:0; visibility:hidden; transition:opacity .9s ease,visibility 0s .9s }
+.tl.on{ visibility:visible; transition:opacity .9s ease }
+
+/* page background behind everything below the hero: soft light in the work's colour, nothing else */
+.bg{ position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; opacity:0 }
+.bg-glow{ position:absolute; width:76vmax; aspect-ratio:1; border-radius:50%; background:radial-gradient(closest-side,var(--tint),transparent 70%) }
+.bg-glow.on{ opacity:var(--glow-b) }
+.bg-glow.g1{ right:-34vmax; top:-26vmax }
+.bg-glow.g2{ left:-42vmax; bottom:-40vmax; width:68vmax }
+@keyframes drift1{ to{ transform:translate(-12vmax,10vmax) } }
+@keyframes drift2{ to{ transform:translate(14vmax,-8vmax) } }
+
+/* reel: light in the project's colour and one big outlined number behind the screens */
+.reel-head,.reel-foot{ position:relative; z-index:1 }
+.reel-glow{ position:absolute; left:2%; right:-8%; top:0; bottom:-6%; border-radius:50%; background:radial-gradient(closest-side,var(--tint),transparent 72%); pointer-events:none }
+.reel-glow.on{ opacity:calc(var(--glow-b) * 1.6) }
+.reel-ghost{ position:absolute; z-index:0; font:900 1em/.8 var(--display); -webkit-text-fill-color:transparent; -webkit-text-stroke:1.5px var(--edge); pointer-events:none; -webkit-user-select:none; user-select:none }
+.reel-view .reel-ghost{ left:-.02em; bottom:-.03em; font-size:min(50vw,33svh) }
+
+/* headings rise into place */
+.rise{ display:block; overflow:hidden; padding:.13em 0; margin:-.13em 0 }
+.rise > span{ display:block }
+.js .rise > span{ transform:translateY(114%); transition:transform .95s cubic-bezier(.16,.9,.2,1) }
+.js .in .rise > span{ transform:none }

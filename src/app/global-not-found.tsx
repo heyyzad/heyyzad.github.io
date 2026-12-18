@@ -1,14 +1,12 @@
 import type { Metadata } from 'next';
-import '@/styles/globals.css';
+import { Document } from '@/components/shell/Document';
 
 export const metadata: Metadata = { title: 'Page not found', robots: { index: false, follow: false } };
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en">
-      <body>
-        <main>Page not found</main>
-      </body>
-    </html>
+    <Document locale="en">
+      <main>Page not found</main>
+    </Document>
   );
 }

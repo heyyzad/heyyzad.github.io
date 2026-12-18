@@ -1,0 +1,83 @@
+import { expect, test } from '@playwright/test';
+
+test('fonts come from the site', async ({ page }) => {
+  const fontRequests: string[] = [];
+  page.on('request', (r) => {
+    if (r.resourceType() === 'font' || /fonts\.(googleapis|gstatic)\.com/.test(r.url())) fontRequests.push(r.url());
+  });
+  await page.goto('./');
+  const loaded = await page.evaluate(async () => {
+    const css = getComputedStyle(document.documentElement);
+    const faces = ['--face-display', '--face-text', '--face-mono'].map((v) => css.getPropertyValue(v).trim());
+    const counts = await Promise.all(faces.map(async (f) => (await document.fonts.load(`800 40px ${f}`)).length));
+    return { faces, counts };
+  });
+  expect(loaded.faces.every(Boolean)).toBe(true);
+  expect(loaded.counts.every((n) => n > 0)).toBe(true);
+  expect(fontRequests.length).toBeGreaterThan(0);
+  expect(fontRequests.filter((u) => !u.startsWith(new URL(page.url()).origin))).toEqual([]);
+});
+
+test.describe('the address decides the language', () => {
+  test.use({ locale: 'en-US' });
+  test('a Malay link stays Malay for an English visitor', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('hz3-lang', 'en'));
+    await page.goto('ms/work/server-care/');
+    const url = page.url();
+    await page.waitForTimeout(1500);
+    expect(page.url()).toBe(url);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
+    await expect(page.locator('.lang a[aria-current="page"]')).toHaveText('BM');
+    await expect(page.locator('.v-close')).toHaveAttribute('aria-label', 'Tutup');
+  });
+});
+
+test('language switch goes to the twin page', async ({ page }) => {
+  await page.goto('work/tradax/');
+  await page.locator('.lang a[hreflang="ms"]').click();
+  await expect(page).toHaveURL(/\/ms\/work\/tradax\/$/);
+  await page.locator('.lang a[hreflang="en"]').click();
+  await expect(page).toHaveURL(/\/work\/tradax\/$/);
+  expect(page.url()).not.toContain('/ms/');
+});
+
+test('theme is remembered without a flash', async ({ page }) => {
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      (window as unknown as { themeAtLoad: string }).themeAtLoad = document.documentElement.dataset.theme ?? '';
+    });
+  });
+  await page.goto('./');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.locator('.theme').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('.theme')).toHaveAttribute('aria-label', 'Switch to dark mode');
+  await page.reload();
+  expect(await page.evaluate(() => (window as unknown as { themeAtLoad: string }).themeAtLoad)).toBe('light');
+});
+
+test('WhatsApp links use the number and are big enough to tap', async ({ page }) => {
+  for (const [path, buttons] of [['./', ['.bar-wa', '.fab']], ['work/server-care/', ['.v-bar .bar-wa']]] as const) {
+    await page.goto(path);
+    const hrefs = await page.locator('a[href*="wa.me"]').evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
+    expect(hrefs.length).toBeGreaterThan(0);
+    expect(hrefs.filter((h) => !h.startsWith('https://wa.me/601156431284'))).toEqual([]);
+    for (const sel of buttons) {
+      const box = await page.locator(sel).evaluate((el) => el.getBoundingClientRect().toJSON());
+      expect(box.width, sel).toBeGreaterThanOrEqual(40);
+      expect(box.height, sel).toBeGreaterThanOrEqual(40);
+    }
+  }
+});
+
+test('pages load with no failed requests and no console errors', async ({ page }) => {
+  const problems: string[] = [];
+  page.on('response', (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
+  page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
+  page.on('pageerror', (e) => problems.push(e.message));
+  for (const path of ['./', 'ms/', 'work/server-care/', 'ms/work/tradax/']) {
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+  }
+  expect(problems).toEqual([]);
+});

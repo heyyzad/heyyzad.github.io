@@ -1,0 +1,22 @@
+/* The mockup's tuned CSS, split by part. Order matters: later parts override earlier ones. */
+@import './base.css';
+@import './bar.css';
+@import './hero.css';
+@import './ribbons.css';
+@import './reel.css';
+@import './internal-rows.css';
+@import './contact.css';
+@import './viewer.css';
+@import './wide.css';
+@import './background.css';
+@import './how.css';
+@import './contact-rings.css';
+@import './menu.css';
+@import './short-laptops.css';
+@import './wide-ring.css';
+@import './whatsapp.css';
+@import './lanes.css';
+@import './project-facts.css';
+@import './lanes-tidy.css';
+@import './list-rows.css';
+@import './project-view.css';

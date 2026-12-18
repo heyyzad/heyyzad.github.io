@@ -1,0 +1,87 @@
+/* ================= project view: nothing left empty ================= */
+.viewer{ --vt:#6C7BFF }
+.v-case{ container-type:inline-size; container-name:stage;
+  background:radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--vt) 15%, transparent), transparent 62%), radial-gradient(70% 55% at 0% 100%, color-mix(in srgb, var(--vt) 9%, transparent), transparent 60%), var(--bg) }
+.c-proof{ display:none }
+/* a real test run, shortened, as text */
+.run-l{ margin:0; padding:12px 14px; border:1px solid var(--edge); background:var(--soft); font:400 11.5px/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; color:var(--fg) }
+.run-l > span{ display:block }
+.run-l b{ font-weight:500; color:var(--live) }
+.run-l .r-cmd,.run-l .r-sec{ color:var(--mute) }
+.run-l .r-end{ margin-top:6px; font-weight:500 }
+.run-note{ margin:8px 0 0; font-size:13px; line-height:1.45; color:var(--mute) }
+/* real screens of an internal system: desktop pictures and one phone, the top of each shown, the full picture a tap away */
+.c-shots-note{ margin:-4px 0 14px; font-size:13.5px; color:var(--mute) }
+.shots-g{ display:grid; grid-auto-flow:column; grid-auto-columns:max-content; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; padding-bottom:6px; scrollbar-width:thin }
+.shots-g figure{ width:min(300px,74vw); margin:0; min-width:0; scroll-snap-align:start }
+.shots-g figure.is-m{ width:min(142px,36vw) }
+.shots-g a{ display:block; aspect-ratio:16/11; overflow:hidden; border:1px solid var(--line); border-radius:8px; background:var(--soft) }
+.shots-g figure.is-m a{ aspect-ratio:.69 }
+.shots-g img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top }
+.shots-g figcaption{ margin-top:8px; font-size:13px; line-height:1.35; color:var(--mute) }
+.proof-g{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line) }
+.proof-g li{ position:relative; padding:13px 0 13px 22px; border-bottom:1px solid var(--line); font-size:15.5px; line-height:1.45 }
+.proof-g li::before{ content:""; position:absolute; left:0; top:calc(13px + .66em); width:10px; height:2px; background:currentColor }
+.c-next{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 16px; align-items:end; width:100%; margin-top:36px; padding:16px 0 4px; background:none; border:0; border-top:1px solid var(--fg); color:inherit; font:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent }
+.c-next-l{ grid-column:1 / -1; font:500 11px/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--mute) }
+.c-next-n{ font:900 clamp(34px,10.5vw,52px)/.9 var(--display); text-transform:uppercase }
+.c-next svg{ width:30px; height:30px; margin-bottom:3px }
+@media (hover:hover){
+  .row-b:hover .row-skills{ color:inherit }
+  .row-b:hover .row-stack i{ border-color:currentColor }
+  .row-b:hover .row-stack .row-plus-n{ border-color:transparent; color:inherit }
+  .c-next:hover .c-next-n{ text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:7px }
+}
+@media (min-width:900px){
+  .row-b{ grid-template-columns:36px minmax(0,1.05fr) minmax(0,1fr) 28px; align-items:center }
+  .row-n,.row-go{ padding-top:0 }
+  .row-go{ grid-column:4 }
+  .row-tech{ grid-column:3; grid-row:1 }
+  .row-stack i{ padding:5px 7px; font-size:11.5px }
+  .row-skills{ font-size:14px }
+  .c-proof{ display:block }
+  .c-in{ display:flex; flex-direction:column; min-height:100%; max-width:none; padding:34px 44px 40px }
+  .c-side{ padding-bottom:48px }
+  .c-side > section:first-child .c-h{ margin-top:26px }
+  .c-next{ margin-top:auto; padding-top:20px }
+  .c-next-n{ font-size:clamp(44px,6cqw,96px) }
+  .c-next svg{ width:clamp(30px,3.4cqw,54px); height:clamp(30px,3.4cqw,54px); margin-bottom:6px }
+}
+/* a laptop: the steps on the left, the picture and the proof beside them */
+@container stage (min-width:760px){
+  .shots-g{ grid-auto-flow:row; grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.42fr); overflow:visible }
+  .shots-g figure,.shots-g figure.is-m{ width:auto }
+  .shots-g figure.is-m a{ aspect-ratio:.61 }
+  .c-in{ display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); grid-template-areas:"flow side" "shots shots" "next next"; grid-template-rows:1fr auto auto; gap:0 56px; align-items:start; max-width:1260px; margin:0 auto }
+  .flow{ grid-area:flow }
+  .c-shots{ grid-area:shots; min-width:0; margin-top:34px }
+  .c-side{ grid-area:side; min-width:0 }
+  .c-next{ grid-area:next; margin-top:48px }
+  .c-side{ padding-bottom:0 }
+  .c-side > section:first-child .c-h{ margin-top:0 }
+  .c-side .c-vis + .c-proof .c-h,.c-side .c-vis + .c-run .c-h,.c-side .c-run + .c-proof .c-h{ margin-top:34px }
+}
+/* a big monitor: the steps run across the whole width, proof and picture below */
+@container stage (min-width:1150px){
+  .c-in{ grid-template-columns:minmax(0,1fr); grid-template-areas:"flow" "shots" "side" "next"; grid-template-rows:auto auto 1fr auto; max-width:1600px; padding:44px 60px 44px }
+  .flow-l{ --gap:34px; --col:calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)); display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:0 var(--gap) }
+  .flow-l::before{ left:22px; right:calc(var(--col) - 22px); top:22px; bottom:auto; width:auto; height:1px }
+  .flow-l::after{ left:19px; top:19px; animation-name:flowrunx }
+  .flow-s{ display:block; padding:0 }
+  .flow-n{ margin-bottom:20px }
+  .flow-s h4{ margin:0 0 10px; font-size:clamp(34px,3.2cqw,54px) }
+  .flow-s p{ font-size:clamp(15px,1.2cqw,18px); line-height:1.5 }
+  .c-side{ display:grid; grid-template-columns:minmax(0,1fr); gap:0 64px; align-items:start; margin-top:56px }
+  .c-in.has-vis .c-side{ grid-template-columns:minmax(0,1fr) min(430px,34cqw) }
+  .c-proof{ order:1; grid-column:1; grid-row:span 2 }
+  .c-vis{ order:2; grid-column:2 }
+  .c-run{ order:3; grid-column:2 }
+  .c-side .c-vis + .c-run{ margin-top:34px }
+  .run-l{ font-size:12.5px }
+  .c-side .c-vis + .c-proof .c-h,.c-side > section .c-h{ margin-top:0 }
+  .proof-g{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 44px; border-top:0 }
+  .c-in.has-vis .proof-g{ grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .proof-g li{ border-bottom:0; border-top:1px solid var(--line); padding:15px 0 17px 22px; font-size:clamp(15.5px,1.2cqw,18px) }
+  .proof-g li::before{ top:calc(15px + .66em) }
+}
+@keyframes flowrunx{ from{ left:19px; opacity:1 } 88%{ opacity:1 } to{ left:calc(100% - var(--col) + 19px); opacity:0 } }

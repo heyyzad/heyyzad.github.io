@@ -1,0 +1,14 @@
+/* ================= wide screens: the ring carries laptops showing each site's desktop view ================= */
+:root{ --lw:300px }
+@media (min-width:900px){
+  .o-card{ left:calc(var(--lw) / -2); top:calc(var(--lw) * -.344); width:var(--lw); height:calc(var(--lw) * .688) }
+  .o-scr{ inset:0 0 auto; height:calc(var(--lw) * .65); border-width:calc(var(--lw) * .022) calc(var(--lw) * .022) calc(var(--lw) * .03); border-radius:calc(var(--lw) * .034) calc(var(--lw) * .034) calc(var(--lw) * .01) calc(var(--lw) * .01); box-shadow:0 0 0 1px var(--edge) }
+  .o-scr::after{ content:none }
+  .o-scr img{ width:104%; margin-left:-2% }   /* a touch closer, so the crop ends inside each site's first screen */
+  .o-base{ display:block; position:absolute; left:-7%; right:-7%; top:calc(var(--lw) * .65); height:calc(var(--lw) * .038); border-radius:calc(var(--lw) * .005) calc(var(--lw) * .005) calc(var(--lw) * .028) calc(var(--lw) * .028); background:linear-gradient(180deg,#5a5a5e,#2a2a2d 45%,#151517); box-shadow:0 0 0 1px var(--edge),0 22px 34px -16px rgba(0,0,0,.6) }
+  .o-base::after{ content:""; position:absolute; left:50%; top:0; width:15%; height:36%; border-radius:0 0 99px 99px; background:rgba(0,0,0,.5); transform:translateX(-50%) }
+}
+/* screens wider than the page column: the hero runs to the window edges (its content stays in the column), so devices at the sides are not cut at the column edge */
+@media (min-width:1600px){
+  .hero{ width:100vw; margin-left:calc(50% - 50vw); padding-inline:calc(50vw - 740px) }
+}

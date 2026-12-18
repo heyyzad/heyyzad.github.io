@@ -1,11 +1,19 @@
 import type { ReactNode } from 'react';
 import type { Locale } from '@/content/types';
+import { THEME_SCRIPT } from '@/lib/theme-script';
+import { fontVariables } from '@/styles/fonts';
 import '@/styles/globals.css';
 
-/** The <html> and <body> shared by the English and Malay root layouts. */
+/**
+ * The <html> and <body> shared by the English and Malay root layouts and the
+ * not-found page. Dark until the head script applies a remembered choice.
+ */
 export function Document({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
-    <html lang={locale}>
+    <html lang={locale} className={fontVariables} data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

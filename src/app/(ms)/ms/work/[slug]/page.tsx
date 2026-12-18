@@ -1,5 +1,5 @@
 import { ProjectPage } from '@/components/project/ProjectPage';
-import { projectParams } from '@/lib/paths';
+import { projectParams } from '@/lib/pages';
 import { pageMetadata } from '@/lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };

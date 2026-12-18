@@ -1,0 +1,41 @@
+/* ================= WhatsApp: floating button ================= */
+:root{ --wa:#25D366; --wa-on:#0B8F47 }
+:root[data-theme="light"]{ --wa-on:#2BD576 }
+/* WhatsApp, drawn like the site's other buttons: a live dot, a word, an arrow */
+.wa-dot{ position:relative; flex:none; width:8px; height:8px; border-radius:50%; background:var(--wa-on); transition:background .25s }
+.wa-dot::after{ content:""; position:absolute; inset:0; border-radius:50%; background:inherit; animation:waping 2.8s cubic-bezier(.2,.6,.3,1) infinite }
+@keyframes waping{ from{ transform:scale(1); opacity:.6 } 65%,to{ transform:scale(3.4); opacity:0 } }
+.wa-a{ flex:none; width:13px; height:13px; transition:transform .3s cubic-bezier(.2,.7,.2,1) }
+.bar-wa,.fab{ isolation:isolate; overflow:hidden }
+.bar-wa::before,.fab::before{ content:""; position:absolute; inset:0; z-index:-1; background:var(--wa); transform:scaleX(0); transform-origin:0 50%; transition:transform .38s cubic-bezier(.2,.7,.2,1) }
+.fab{ position:fixed; right:16px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); z-index:25; display:flex; align-items:stretch; height:52px; background:var(--fg); color:var(--bg); font:600 14px/1 var(--text); text-decoration:none; white-space:nowrap; box-shadow:0 0 0 1px var(--bg); opacity:0; visibility:hidden; transform:translateY(14px); transition:opacity .3s,transform .3s cubic-bezier(.2,.7,.2,1),color .25s,visibility 0s .3s }
+.fab.is-on{ opacity:1; visibility:visible; transform:none; transition:opacity .3s,transform .3s cubic-bezier(.2,.7,.2,1),color .25s }
+body.is-locked .fab{ opacity:0; visibility:hidden }
+.fab-m{ display:flex; align-items:center; gap:10px; padding:0 16px 0 15px }
+.fab-w{ display:none }
+.fab-a{ display:none; place-items:center; width:48px; border-left:1px solid color-mix(in srgb, var(--bg) 30%, transparent); transition:border-color .25s }
+.fab-a svg{ width:16px; height:16px; transition:transform .3s cubic-bezier(.2,.7,.2,1) }
+.bar-wa:focus-visible,.fab:focus-visible{ color:#0B0B0B }
+.bar-wa:focus-visible::before,.fab:focus-visible::before{ transform:scaleX(1) }
+.bar-wa:focus-visible .wa-dot,.fab:focus-visible .wa-dot{ background:#0B0B0B }
+@media (hover:hover){
+  .bar-wa:hover,.fab:hover{ color:#0B0B0B }
+  .bar-wa:hover::before,.fab:hover::before{ transform:scaleX(1) }
+  .bar-wa:hover .wa-dot,.fab:hover .wa-dot{ background:#0B0B0B }
+  .bar-wa:hover .wa-a,.fab:hover .fab-a svg{ transform:translate(2px,-2px) }
+  .fab:hover .fab-a{ border-left-color:rgba(11,11,11,.3) }
+}
+@media (min-width:900px){
+  .bar-wa{ gap:9px; font-size:14px }
+  .bar-wa .wa-l{ display:inline }
+  .bar-wa .wa-a{ display:block }
+  .bar-wa .wa-s{ display:none }
+  .fab{ right:24px; bottom:24px; height:52px; font-size:15px }
+  .fab-m{ gap:11px; padding:0 18px 0 17px }
+  .fab-w{ display:inline }
+  .fab-a{ display:grid; width:52px }
+}
+@media (prefers-reduced-motion:reduce){
+  .fab,.fab.is-on,.bar-wa::before,.fab::before,.wa-a,.fab-a svg{ transition:none }
+  .wa-dot::after{ animation:none; opacity:0 }
+}

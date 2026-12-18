@@ -1,0 +1,5 @@
+/* ---------- contact: rings going out, like a call ---------- */
+.rip{ position:absolute; z-index:-1; right:-34vmin; top:-10vmin; width:128vmin; aspect-ratio:1; pointer-events:none }
+.rip i{ position:absolute; inset:0; border:1px solid var(--line); border-radius:50%; opacity:0; animation:rip 9s linear infinite }
+.rip i:nth-child(2){ animation-delay:-3s } .rip i:nth-child(3){ animation-delay:-6s }
+@keyframes rip{ from{ transform:scale(.14); opacity:.95 } to{ transform:scale(1); opacity:0 } }

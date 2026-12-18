@@ -1,0 +1,79 @@
+/* ================= project detail: facts, and how it works ================= */
+.spec{ margin:0; border-top:1px solid var(--line) }
+.spec-r{ display:grid; grid-template-columns:82px minmax(0,1fr); gap:10px; padding:11px 0; border-bottom:1px solid var(--line) }
+.spec dt{ padding-top:3px; font:500 10.5px/1.3 var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--mute) }
+.spec dd{ margin:0; font-size:14.5px; line-height:1.45 }
+.spec-stack{ display:flex; flex-wrap:wrap; gap:5px }
+.spec-stack i{ padding:4px 7px; border:1px solid var(--edge); font:500 11.5px/1 var(--mono); font-style:normal; white-space:nowrap }
+.spec-proof{ list-style:none; margin:0; padding:0 }
+.spec-proof li{ position:relative; padding:0 0 7px 14px }
+.spec-proof li:last-child{ padding-bottom:0 }
+.spec-proof li::before{ content:""; position:absolute; left:0; top:.66em; width:7px; height:2px; background:currentColor }
+.dot[data-st="priv"]{ border-radius:0; background:var(--mute) }
+.viewer.is-priv .v-more,.viewer.is-priv .v-info{ display:none }
+.v-case{ width:100%; height:100%; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; background:var(--bg) }
+.c-in{ max-width:780px; margin:0 auto; padding:4px 16px 36px }
+.c-head{ padding:22px 0 18px; border-bottom:1px solid var(--line) }
+.c-head h2{ margin:0; font:900 clamp(40px,12.5vw,58px)/.88 var(--display); text-transform:uppercase }
+.c-head p{ margin:10px 0 0; font-size:14.5px; color:var(--mute) }
+.viewer.is-priv .v-id{ visibility:hidden }
+.c-h{ margin:26px 0 14px; font:500 11px/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--mute) }
+.c-spec .spec{ border-top:0 }
+.flow-l{ position:relative; list-style:none; margin:0; padding:0 }
+.flow-l::before{ content:""; position:absolute; left:17px; top:18px; bottom:40px; width:1px; background:var(--line) }
+.flow-l::after{ content:""; position:absolute; left:14px; top:14px; width:7px; height:7px; background:var(--fg); animation:flowrun calc(var(--n,4) * 1.4s) linear infinite }
+@keyframes flowrun{ from{ top:14px; opacity:1 } 88%{ opacity:1 } to{ top:calc(100% - 46px); opacity:0 } }
+.flow-s{ display:grid; grid-template-columns:36px minmax(0,1fr); gap:14px; padding-bottom:20px }
+.flow-s:last-child{ padding-bottom:0 }
+.flow-n{ position:relative; z-index:1; display:grid; place-items:center; width:36px; height:36px; background:var(--bg); border:1px solid var(--fg); font:500 12px/1 var(--mono); animation:flowlit calc(var(--n,4) * 1.4s) linear infinite; animation-delay:calc(var(--i) * 1.4s * .88) }
+@keyframes flowlit{ 0%,9%{ background:var(--fg); color:var(--bg) } 16%,100%{ background:var(--bg); color:var(--fg) } }
+.flow-s h4{ margin:3px 0 5px; font:900 30px/.9 var(--display); text-transform:uppercase }
+.flow-s p{ margin:0; max-width:34em; font-size:15px; line-height:1.45 }
+.c-vis .vm-wrap{ max-width:460px }
+.tg{ max-width:400px; border:1px solid var(--edge) }
+.tg-h{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; border-bottom:1px solid var(--edge); font:500 11px/1 var(--mono); letter-spacing:.04em; text-transform:uppercase; color:var(--mute) }
+.tg-h::after{ content:""; width:7px; height:7px; border-radius:50%; background:var(--live) }
+.tg-m{ margin:10px; padding:10px 12px; background:var(--soft); border-left:3px solid #E5484D; font:400 12.5px/1.55 var(--mono); white-space:pre-wrap }
+.tg-m.ok{ border-left-color:var(--live) }
+.tg-m b{ font-weight:500 }
+.tg-m small{ display:block; margin-top:6px; font-size:10.5px; color:var(--mute); text-align:right }
+.tg-note{ max-width:400px; margin:8px 0 0; font-size:12px; color:var(--mute) }
+
+@media (hover:hover){
+  .lane-list button:hover{ background:var(--fg); color:var(--bg) }
+  .lane-list button:hover .lane-i,.lane-list button:hover .lane-k,.lane-list button:hover .lane-p{ color:inherit; border-color:currentColor }
+}
+@media (min-width:900px){
+  .do{ padding:110px 40px 30px }
+  .lane{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:0 64px; align-items:start; padding:26px 0 24px }
+  .lane-b{ grid-template-columns:36px minmax(0,1fr); gap:0 22px; width:auto; margin:0; padding:0 }
+  .lane-n{ padding-top:10px }
+  .lane-name{ font-size:64px }
+  .lane-line{ max-width:30em; margin-top:12px; font-size:17px }
+  .lane-tools{ grid-column:2; margin-top:12px; font-size:12.5px }
+  .lane-list{ padding:0; margin-top:6px }
+  .lane-list li:first-child{ border-top:0 }
+  .lane-list button{ grid-template-columns:30px auto minmax(0,1fr) auto; gap:0 12px; align-items:baseline; width:calc(100% + 20px); margin:0 -10px; padding:0 10px; min-height:46px }
+  .lane-w{ font-size:16.5px; white-space:nowrap }
+  .lane-k{ grid-column:auto; overflow:hidden; font-size:14px; white-space:nowrap; text-overflow:ellipsis }
+  .lane-p{ grid-column:auto; grid-row:auto }
+  .row-b{ background:none }
+  .row-lane{ margin-top:10px }
+  .spec dd{ font-size:15px }
+  .viewer.is-priv .v-more{ display:block }
+  .c-spec,.c-head{ display:none }
+  .viewer.is-priv .v-id{ visibility:visible }
+  .v-more.more-below{ -webkit-mask-image:linear-gradient(#000 calc(100% - 64px),transparent); mask-image:linear-gradient(#000 calc(100% - 64px),transparent) }
+  .c-in{ padding:30px 44px 56px }
+  .c-h:first-child,.flow > .c-h{ margin-top:0 }
+  .flow-s{ grid-template-columns:44px minmax(0,1fr); gap:20px; padding-bottom:26px }
+  .flow-n{ width:44px; height:44px; font-size:13px }
+  .flow-l::before{ left:21px; top:22px }
+  .flow-l::after{ left:18px }
+  .flow-s h4{ margin-top:4px; font-size:42px }
+  .flow-s p{ font-size:16.5px }
+}
+@media (prefers-reduced-motion:reduce){
+  .flow-l::after{ display:none }
+  .flow-n{ animation:none }
+}

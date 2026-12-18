@@ -1,0 +1,48 @@
+/* ---------- 3. more work ---------- */
+.more{ padding:64px 16px 20px }
+.sec-h{ display:flex; align-items:flex-start; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--fg) }
+.sec-h h2{ margin:0; font:900 clamp(72px,24vw,170px)/.76 var(--display); text-transform:uppercase }
+.sec-n{ padding-top:4px; font:500 13px/1 var(--mono); color:var(--mute) }
+.grp-d{ max-width:36em; margin:14px 0 16px; font-size:14px; color:var(--mute) }
+.rows{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line) }
+.row{ border-bottom:1px solid var(--line) }
+.js .row{ opacity:0; transform:translateY(26px); transition:opacity .6s,transform .6s cubic-bezier(.2,.9,.25,1); transition-delay:calc(var(--k,0) * 60ms) }
+.js .row.in{ opacity:1; transform:none }
+.row-b{ display:grid; grid-template-columns:24px minmax(0,1fr) 22px; gap:12px; align-items:center; width:calc(100% + 16px); margin:0 -8px; padding:13px 8px; background:none; border:0; color:inherit; font:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent }
+.row-lane{ display:inline-block; margin-top:8px; padding:3px 5px; border:1px solid var(--line); font:500 10.5px/1 var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--mute) }
+.row-go{ justify-self:end; display:grid }
+.row-b::-webkit-details-marker{ display:none }
+.row-n{ font:500 12px/1 var(--mono); color:var(--mute) }
+.row-main{ min-width:0 }
+.row-name{ display:block; font:900 clamp(26px,7.8vw,40px)/.9 var(--display); text-transform:uppercase }
+.row-kind{ display:block; margin-top:5px; font-size:13px; color:var(--mute) }
+.row-plus{ position:relative; justify-self:end; width:16px; height:16px }
+.row-plus::before,.row-plus::after{ content:""; position:absolute; left:0; top:7px; width:16px; height:2px; background:currentColor; transition:transform .25s }
+.row-plus::after{ transform:rotate(90deg) }
+.lane.is-open .row-plus::after{ transform:rotate(0) }
+@media (hover:hover){
+  .row-b:hover{ background:var(--fg); color:var(--bg) }
+  .row-b:hover .row-n,.row-b:hover .row-kind,.row-b:hover .row-lane{ color:inherit; border-color:currentColor }
+}
+.row-body{ display:flex; flex-direction:column; gap:14px; padding:2px 0 18px 36px }
+.vm-wrap{ order:-1 }
+.row-more{ margin:0; padding:0; list-style:none; font-size:14.5px; line-height:1.45 }
+.row-more li{ padding:3px 0 }
+.row-more li::before{ content:"- "; color:var(--mute) }
+.row-tools{ margin:10px 0 0; font:400 12px/1.7 var(--mono); color:var(--mute) }
+
+/* the little picture of two hosts and their virtual machines */
+.vm{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:4px 0 10px }
+.vm-host{ padding:8px 8px 10px; border:1px solid var(--edge) }
+.vm-h{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; font:500 11px/1 var(--mono); color:var(--mute); text-transform:uppercase; letter-spacing:.04em }
+.vm-h::after{ content:""; width:7px; height:7px; border-radius:50%; background:var(--live); animation:blink 1.6s steps(2) infinite }
+@keyframes blink{ 50%{ opacity:.25 } }
+.vm-slots{ display:flex; flex-direction:column; gap:5px; min-height:181px }
+.vm-chip{ display:flex; align-items:center; gap:7px; min-height:26px; padding:0 8px; background:var(--soft); font:500 11.5px/1 var(--text); font-style:normal; white-space:nowrap; overflow:hidden; will-change:transform }
+.vm-chip::before{ content:""; flex:none; width:6px; height:6px; background:var(--live) }
+.vm-chip.is-moving{ position:relative; z-index:2; background:var(--fg); color:var(--bg) }
+.vm-host.is-down{ border-style:dashed; color:var(--mute) }
+.vm-host.is-down .vm-h::after{ background:var(--mute); animation:none }
+.vm-cap{ min-height:2.9em; margin:0 0 10px; font-size:13.5px; line-height:1.45 }
+.vm-btn{ width:100%; min-height:46px; justify-content:center }
+.vm-note{ margin:8px 0 0; font-size:12px; color:var(--mute) }

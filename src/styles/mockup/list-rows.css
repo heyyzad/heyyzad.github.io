@@ -1,0 +1,12 @@
+/* ================= list rows: built with, and skills, before you open one ================= */
+.row-b{ align-items:start }
+.row-n{ padding-top:9px }
+.row-go{ grid-column:3; grid-row:1; padding-top:6px }
+.row-tech{ grid-column:2 / -1; grid-row:2; display:block; min-width:0 }
+.row-stack{ display:flex; flex-wrap:wrap; gap:5px }
+.row-stack i{ padding:4px 6px; border:1px solid var(--edge); font:500 11px/1 var(--mono); font-style:normal; white-space:nowrap }
+.row-stack .row-plus-n{ padding-inline:2px; border-color:transparent; color:var(--mute) }
+.row-skills{ display:block; margin-top:8px; font-size:13px; line-height:1.45; color:var(--mute) }
+.also{ display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; margin:12px 0 0; font-size:14px; color:var(--mute) }
+.also a{ display:inline-flex; align-items:center; min-height:40px; color:var(--fg); text-underline-offset:4px }
+.also i{ font-style:normal; color:var(--line) }

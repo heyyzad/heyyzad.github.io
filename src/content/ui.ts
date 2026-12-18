@@ -155,6 +155,10 @@ export const UI = {
   close: { en: 'Close', ms: 'Tutup' },
   prevWork: { en: 'Previous work', ms: 'Kerja sebelum' },
   nextWork: { en: 'Next work', ms: 'Kerja seterusnya' },
+  // added for the real site (the mockup had these in English only)
+  menu: { en: 'Menu', ms: 'Menu' },
+  sections: { en: 'Sections', ms: 'Bahagian' },
+  language: { en: 'Language', ms: 'Bahasa' },
 } satisfies Record<string, L10n>;
 
 export const STATUS: Record<Status, L10n> = {

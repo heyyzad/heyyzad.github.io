@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
-import { absoluteUrl, allPages, pagePath } from '@/lib/paths';
+import { allPages } from '@/lib/pages';
+import { absoluteUrl, pagePath } from '@/lib/paths';
 
 export const dynamic = 'force-static';
 

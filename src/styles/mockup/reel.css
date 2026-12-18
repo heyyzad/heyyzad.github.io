@@ -1,0 +1,22 @@
+/* ---------- 2. reel ---------- */
+.reel{ position:relative; height:calc(100svh - var(--bar) + (var(--n,6) - 1) * 72svh) }
+.reel-stage{ position:sticky; top:var(--bar); display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; gap:10px; height:calc(100svh - var(--bar)); padding:16px 16px 14px; overflow:hidden }
+.reel-top{ display:block }
+.reel-count{ position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.reel-ticks{ display:grid; grid-template-columns:repeat(var(--n,6),minmax(0,1fr)); gap:6px }
+.reel-ticks button{ height:34px; padding:9px 0 0; background:none; border:0; border-top:2px solid var(--line); color:var(--mute); font:500 12px/1 var(--mono); text-align:left; cursor:pointer; transition:color .3s,border-color .3s }
+.reel-ticks button[aria-current="true"]{ border-top-color:var(--fg); color:var(--fg) }
+.reel-name{ display:flex; align-items:flex-end; height:.84em; margin:8px 0 0; font:900 clamp(50px,17vw,84px)/.84 var(--display); text-transform:uppercase; white-space:nowrap }
+.reel-name span{ display:block; line-height:.84 }
+.reel-kind{ display:flex; flex-wrap:wrap; gap:2px 12px; margin:7px 0 0; font-size:13.5px; color:var(--mute) }
+.reel-kind .st{ color:var(--fg) }
+.reel-view{ position:relative; min-height:0; perspective:1100px; perspective-origin:50% 40% }
+.set{ position:absolute; inset:0; cursor:pointer; visibility:hidden; will-change:transform,opacity }
+.desk{ position:absolute; left:0; top:3%; width:88%; aspect-ratio:16/10.6; max-height:72%; overflow:hidden; background:#fff; border:1px solid var(--edge); border-radius:10px; box-shadow:0 34px 70px -34px rgba(0,0,0,.7) }
+.desk::before{ content:""; position:absolute; inset:0 0 auto; z-index:1; height:15px; background:radial-gradient(circle at 12px 50%,var(--mute) 2.5px,transparent 3px),radial-gradient(circle at 22px 50%,var(--mute) 2.5px,transparent 3px),radial-gradient(circle at 32px 50%,var(--mute) 2.5px,transparent 3px),var(--soft); border-bottom:1px solid var(--line) }
+.desk .scr{ position:absolute; inset:15px 0 0; overflow:hidden }
+.phone{ position:absolute; right:0; bottom:1%; height:66%; aspect-ratio:9/18.4; overflow:hidden; background:#000; border:5px solid var(--bezel); border-radius:24px; box-shadow:0 34px 60px -22px rgba(0,0,0,.75),0 0 0 1px var(--edge) }
+.desk img,.phone img{ display:block; width:100%; height:auto }
+.reel-desc{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; max-width:36em; margin:0 0 12px; font-size:14.5px; line-height:1.42 }
+.reel-facts{ display:none }
+.reel-foot .btn{ width:calc(100% - 134px) }   /* leaves the corner free for the WhatsApp button */

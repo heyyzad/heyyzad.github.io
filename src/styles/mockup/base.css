@@ -1,0 +1,41 @@
+/* Haizad portfolio, concept 3.
+   Black and white frame, colour and light come from the work. Dark by default, light on request. */
+
+:root{
+  --bg:#FAF9F6; --fg:#0B0B0B; --mute:#55534E; --soft:#EFEDE7;
+  --line:rgba(11,11,11,.22); --edge:rgba(11,11,11,.36); --grid:rgba(11,11,11,.2);
+  --live:#0B8F47; --concept:#B26A00; --glow-a:.34; --bezel:#111; --glow-b:.12; --shade:rgba(22,24,32,.5); --echo-k:26%;
+  --display:var(--face-display),"Arial Narrow",Impact,sans-serif;
+  --text:var(--face-text),system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:var(--face-mono),ui-monospace,Menlo,monospace;
+  --bar:48px; --cw:104px; --fw:46vw;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#070707; --fg:#F2EFE8; --mute:#98958D; --soft:#161615;
+    --line:rgba(242,239,232,.18); --edge:rgba(242,239,232,.26); --grid:rgba(242,239,232,.22);
+    --live:#2BD576; --concept:#FFB020; --glow-a:.5; --bezel:#2A2A29; --glow-b:.16; --shade:#070707; --echo-k:0%; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#070707; --fg:#F2EFE8; --mute:#98958D; --soft:#161615;
+  --line:rgba(242,239,232,.18); --edge:rgba(242,239,232,.26); --grid:rgba(242,239,232,.22);
+  --live:#2BD576; --concept:#FFB020; --glow-a:.5; --bezel:#2A2A29; --glow-b:.16; --shade:#070707; --echo-k:0%; color-scheme:dark;
+}
+
+*,*::before,*::after{ box-sizing:border-box }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100% }
+body{ margin:0; background:var(--bg); color:var(--fg); font:400 16px/1.5 var(--text); -webkit-font-smoothing:antialiased; overflow-x:hidden }
+body.is-locked{ overflow:hidden }
+::selection{ background:var(--fg); color:var(--bg) }
+:focus-visible{ outline:2px solid var(--fg); outline-offset:3px }
+section{ scroll-margin-top:var(--bar) }
+button{ border-radius:0 }
+[hidden]{ display:none !important }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+
+/* theme switch: the new colours open out from the button */
+::view-transition-old(root),::view-transition-new(root){ animation:none; mix-blend-mode:normal }
+::view-transition-new(root){ animation:vt .6s cubic-bezier(.3,.7,.2,1) }
+@keyframes vt{ from{ clip-path:circle(0 at var(--vx,90%) var(--vy,24px)) } to{ clip-path:circle(150vmax at var(--vx,90%) var(--vy,24px)) } }

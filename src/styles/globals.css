@@ -1,1 +1,24 @@
-@import "tailwindcss";
+/* Tailwind without its reset: the mockup's CSS was tuned against browser defaults. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* The approved mockup's look, carried over part by part. */
+@import './mockup/index.css';
+
+/* Rules the mockup did not need: things only the real site has. */
+@import './site/shell.css';
+
+/* The mockup's colour and type tokens, exposed to Tailwind utilities (bg-bg, text-mute, font-display ...). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-mute: var(--mute);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-live: var(--live);
+  --color-concept: var(--concept);
+  --font-display: var(--display);
+  --font-text: var(--text);
+  --font-mono: var(--mono);
+}

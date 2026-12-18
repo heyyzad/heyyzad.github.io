@@ -1,0 +1,4 @@
+/* The compact WhatsApp button on project pages: dot and one short word at every width. */
+.bar-wa.wa-compact .wa-l,
+.bar-wa.wa-compact .wa-a{ display:none }
+.bar-wa.wa-compact .wa-s{ display:inline }

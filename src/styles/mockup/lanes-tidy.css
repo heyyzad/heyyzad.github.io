@@ -1,0 +1,14 @@
+/* lanes: tidy on small laptops and with long Malay names */
+.lane-list{ container-type:inline-size }
+@media (min-width:900px){
+  .lane-list button{ grid-template-columns:30px minmax(0,max-content) minmax(0,1fr) auto }
+  .lane-w{ overflow:hidden; text-overflow:ellipsis }
+  .lane-k{ grid-column:3 }
+  .lane-p{ grid-column:4; justify-self:end }
+  @container (max-width:470px){ .lane-k{ display:none } }
+}
+@media (min-width:900px) and (max-width:1099px){
+  .lane{ display:block }
+  .lane-list{ margin-top:18px; padding-left:58px }
+  .lane-list li:first-child{ border-top:1px solid var(--line) }
+}

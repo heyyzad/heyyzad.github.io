@@ -1,0 +1,19 @@
+/* short laptop screens: keep the whole project text on screen */
+@media (min-width:900px) and (max-height:800px){
+  .reel-stage{ padding:24px 40px 22px }
+  .reel-name{ margin-top:10px; font-size:clamp(60px,6.8vw,104px) }
+  .reel-kind{ margin-top:10px; font-size:15px }
+  .reel-foot{ margin-top:20px }
+  .reel-desc{ -webkit-line-clamp:4; margin-bottom:12px; font-size:17px }
+  .reel-facts{ margin-bottom:16px }
+  .reel-facts li{ padding:7px 0; font-size:14.5px }
+}
+
+@media (prefers-reduced-motion:reduce){
+  :root{ transition:none }
+  .bg-glow,.menu,.menu-list a > span:last-child{ animation:none !important }
+  .js .rise > span{ transform:none; transition:none }
+  .js .step{ opacity:1 }
+  .rip i{ animation:none; opacity:.5 }
+  .rip i:nth-child(1){ transform:scale(.4) } .rip i:nth-child(2){ transform:scale(.7) }
+}
