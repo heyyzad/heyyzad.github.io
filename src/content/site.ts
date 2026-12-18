@@ -1,4 +1,4 @@
-import { UI } from './ui';
+import { UI } from './ui.ts';
 
 /** Who the site is for and how to reach him. */
 export const SITE = {

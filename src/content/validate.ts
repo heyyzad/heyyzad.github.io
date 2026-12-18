@@ -1,4 +1,4 @@
-import type { L10n, Project } from './types';
+import type { L10n, Project } from './types.ts';
 
 const isText = (v: unknown) => typeof v === 'string' && v.trim() !== '';
 const isL10n = (v: unknown) => !!v && isText((v as L10n).en) && isText((v as L10n).ms);

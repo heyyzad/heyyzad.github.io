@@ -1,4 +1,4 @@
-import type { L10n, LaneId, Status } from './types';
+import type { L10n, LaneId, Status } from './types.ts';
 
 // Every interface string, in English and Malay.
 export const UI = {
@@ -154,6 +154,12 @@ export const UI = {
     ms: 'Tangkapan halaman sebenar, Disember 2026. Butang dalam pratonton ini tidak aktif.',
   },
   info: { en: 'Info', ms: 'Info' },
+  nfTitle: { en: 'Page not found', ms: 'Halaman tidak dijumpai' },
+  nfText: {
+    en: 'This address does not lead to a page on this site. The work and contact details are on the home page.',
+    ms: 'Alamat ini tidak membawa ke mana-mana halaman di laman ini. Hasil kerja dan maklumat hubungan ada di laman utama.',
+  },
+  nfHome: { en: 'Go to the home page', ms: 'Ke laman utama' },
   waAria: { en: 'Chat on WhatsApp', ms: 'Sembang di WhatsApp' },
   prevSite: { en: 'Previous site', ms: 'Laman sebelum' },
   nextSite: { en: 'Next site', ms: 'Laman seterusnya' },

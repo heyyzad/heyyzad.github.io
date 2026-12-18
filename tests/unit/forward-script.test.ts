@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest';
+import { env } from '@/lib/env';
+import { forwardScript } from '@/lib/forward-script';
+import { siteHref } from '@/lib/paths';
+
+/** Runs the head script against a pretend address; returns where it sent the visitor, if anywhere. */
+function run(script: string, pathname: string, hash: string): string | null {
+  let to: string | null = null;
+  new Function('location', script)({ pathname, hash, replace: (u: string) => (to = u) });
+  return to;
+}
+
+describe('siteHref', () => {
+  it('puts the base path in front, for plain links and scripts', () => {
+    expect(siteHref('/')).toBe(`${env.basePath}/`);
+    expect(siteHref('/ms/work/tradax/')).toBe(`${env.basePath}/ms/work/tradax/`);
+  });
+});
+
+describe('forwardScript', () => {
+  const en = forwardScript('en');
+  const ms = forwardScript('ms');
+  const home = siteHref('/');
+
+  it('sends an old mockup link to the project page, in the page language', () => {
+    expect(run(en, home, '#care')).toBe(siteHref('/work/server-care/'));
+    expect(run(ms, siteHref('/ms/'), '#wakaf')).toBe(siteHref('/ms/work/global-wakaf/'));
+    expect(run(en, `${home}index.html`, '#tradax')).toBe(siteHref('/work/tradax/'));
+  });
+
+  it('leaves section links, unknown hashes and other pages alone', () => {
+    for (const hash of ['', '#', '#contact', '#work', '#more-server-care', '#constructor', '#toString', '#__proto__']) {
+      expect(run(en, home, hash)).toBeNull();
+    }
+    expect(run(en, siteHref('/work/tradax/'), '#care')).toBeNull();
+    expect(run(en, siteHref('/ms/'), '#care')).toBeNull();
+  });
+});

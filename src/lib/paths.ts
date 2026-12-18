@@ -25,9 +25,14 @@ export function twinHref(pathname: string): string {
   return '/ms' + path;
 }
 
+/** A site address with the base path written in, for plain links and scripts (next/link adds it itself). */
+export function siteHref(path: string): string {
+  return env.basePath + path;
+}
+
 /** A picture in public/img. Plain <img> needs the base path written in. */
 export function imageSrc(file: string): string {
-  return `${env.basePath}/img/${file}`;
+  return siteHref(`/img/${file}`);
 }
 
 /** Full address, for canonical links, the sitemap and preview pictures. */

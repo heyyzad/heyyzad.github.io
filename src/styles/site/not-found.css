@@ -1,0 +1,9 @@
+/* The not-found page: both languages, in the site's type. */
+.nf{ box-sizing:border-box; min-height:100svh; max-width:760px; margin:0 auto; padding:48px 20px; display:flex; flex-direction:column; justify-content:center; gap:14px }
+.nf-code{ margin:0; font:500 12.5px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--mute) }
+.nf h1{ margin:0; font:900 clamp(64px,17vw,132px)/.84 var(--display); text-transform:uppercase; overflow-wrap:anywhere }
+.nf h2{ margin:0; font:900 clamp(30px,7vw,46px)/.9 var(--display); text-transform:uppercase; color:var(--mute) }
+.nf p{ margin:0; max-width:56ch; font-size:16px; line-height:1.55 }
+.nf-ms{ display:flex; flex-direction:column; gap:8px; margin-top:12px; padding-top:18px; border-top:1px solid var(--line) }
+.nf-ms p{ color:var(--mute) }
+.nf-links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px }

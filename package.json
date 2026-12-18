@@ -2,13 +2,15 @@
   "name": "heyyzad-portfolio",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/fix-export.mjs",
     "lint": "eslint",
     "test": "vitest run tests/unit",
     "test:build": "node scripts/build-both.mjs && vitest run tests/build",
-    "test:perf": "playwright test -c playwright.perf.config.ts"
+    "test:perf": "playwright test -c playwright.perf.config.ts",
+    "og": "node scripts/og.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

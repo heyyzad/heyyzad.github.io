@@ -1,7 +1,7 @@
-import { INTERNAL_WORK } from './data/internal-work';
-import { PUBLIC_WORK } from './data/public-work';
-import type { Locale, Project } from './types';
-import { validateProjects } from './validate';
+import { INTERNAL_WORK } from './data/internal-work.ts';
+import { PUBLIC_WORK } from './data/public-work.ts';
+import type { Locale, Project } from './types.ts';
+import { validateProjects } from './validate.ts';
 
 /** All 14 projects in the order the site shows them: the six public ones first. */
 export const PROJECTS: readonly Project[] = [...PUBLIC_WORK, ...INTERNAL_WORK];

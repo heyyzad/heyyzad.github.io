@@ -1,4 +1,4 @@
-import type { Lane } from './types';
+import type { Lane } from './types.ts';
 
 // The four kinds of work, in the order the home page shows them.
 export const LANES: readonly Lane[] = [

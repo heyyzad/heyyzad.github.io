@@ -1,6 +1,6 @@
 // Work with pages you can open. Every number and tool here was checked against the project itself.
 // Private clients are described, never named.
-import type { PublicProject } from '../types';
+import type { PublicProject } from '../types.ts';
 
 export const PUBLIC_WORK: PublicProject[] = [
   {

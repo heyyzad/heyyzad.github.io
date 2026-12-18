@@ -5,15 +5,15 @@ const SECTIONS = ['top', 'do', 'work', 'more', 'how', 'faq', 'contact'];
 
 for (const locale of ['en', 'ms'] as const) {
   for (const theme of ['dark', 'light'] as const) {
-    test(`${locale} ${theme}: no sideways scroll and the bar and WhatsApp buttons fit at every width`, async ({ browser }) => {
-      const problems: string[] = [];
-      for (const width of WIDTHS) {
+    for (const width of WIDTHS) {
+      test(`${locale} ${theme} ${width}: no sideways scroll and the bar and WhatsApp buttons fit`, async ({ browser }) => {
         const phone = width < 900;
         const ctx = await browser.newContext({ viewport: { width, height: phone ? 780 : 900 }, isMobile: phone, hasTouch: phone });
         await ctx.addInitScript((t) => localStorage.setItem('hz3-theme', t), theme);
         const page = await ctx.newPage();
         await page.goto(locale === 'ms' ? 'ms/' : './');
         await page.evaluate(() => document.fonts.ready);
+        const problems: string[] = [];
         for (const id of SECTIONS) {
           await page.evaluate((i) => {
             const el = document.getElementById(i)!;
@@ -44,11 +44,11 @@ for (const locale of ['en', 'ms'] as const) {
           });
           // Like the mockup's bar check, the section label may shorten with an ellipsis on phones, never from 900px up.
           const bad = r.sideways > 0 || r.tall.length > 0 || (r.labelCut && width >= 900) || r.overlap || !r.barWa || !r.bigWa;
-          if (bad) problems.push(`${width} #${id} ${JSON.stringify(r)}`);
+          if (bad) problems.push(`#${id} ${JSON.stringify(r)}`);
         }
         await ctx.close();
-      }
-      expect(problems).toEqual([]);
-    });
+        expect(problems).toEqual([]);
+      });
+    }
   }
 }

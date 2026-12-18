@@ -1,6 +1,6 @@
 // Internal systems: how each one works, with demo screens or a test run where there is one. Every number and tool here was checked against the project itself.
 // Private clients are described, never named.
-import type { InternalProject } from '../types';
+import type { InternalProject } from '../types.ts';
 
 export const INTERNAL_WORK: InternalProject[] = [
   {

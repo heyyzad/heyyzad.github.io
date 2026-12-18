@@ -1,5 +1,5 @@
-import { SITE } from './site';
-import type { Faq } from './types';
+import { SITE } from './site.ts';
+import type { Faq } from './types.ts';
 
 /** The questions block near Contact. No pricing question (Haizad, 18 Dec 2026). */
 export const FAQ: readonly Faq[] = [
