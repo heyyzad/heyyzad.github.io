@@ -25,6 +25,11 @@ export function twinHref(pathname: string): string {
   return '/ms' + path;
 }
 
+/** A picture in public/img. Plain <img> needs the base path written in. */
+export function imageSrc(file: string): string {
+  return `${env.basePath}/img/${file}`;
+}
+
 /** Full address, for canonical links, the sitemap and preview pictures. */
 export function absoluteUrl(path: string): string {
   return env.siteUrl + path.replace(/^\//, '');

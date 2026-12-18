@@ -1,0 +1,3 @@
+/* Until the ring's first frame places them, the devices would sit stacked in
+   the middle: keep them hidden. Without scripts (no has-js) they stay visible. */
+.has-js .hero:not(.is-live) .o-card,.has-js .hero:not(.is-live) .f-card{ opacity:0 }

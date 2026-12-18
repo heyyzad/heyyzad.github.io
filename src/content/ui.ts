@@ -71,6 +71,10 @@ export const UI = {
     en: 'I build and support websites, business systems and their infrastructure. Tap a screen to explore.',
     ms: 'Saya membina laman web, sistem perniagaan dan infrastrukturnya. Ketik skrin untuk meneroka.',
   },
+  ringLabel: {
+    en: 'Sites I built, in a ring. Arrow keys to turn it, Enter to open the one in front.',
+    ms: 'Laman yang saya bina, disusun dalam bulatan. Kekunci anak panah untuk memusing, Enter untuk membuka laman di hadapan.',
+  },
   heroOpen: { en: 'Open this site', ms: 'Buka laman ini' },
   heroAll: { en: 'All work', ms: 'Semua kerja' },
   srTools: {

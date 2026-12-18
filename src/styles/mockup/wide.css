@@ -79,7 +79,7 @@
 @media (prefers-reduced-motion:reduce){
   html{ scroll-behavior:auto }
   .name b{ animation:none; transform:none }
-  .glow,.floor::before,.viewer,.vm-h::after,.st[data-st="live"]::before,.dot[data-st="live"]{ animation:none }
+  .glow,.floor i::before,.viewer,.vm-h::after,.st[data-st="live"]::before,.dot[data-st="live"]{ animation:none }
   .tl{ transition:none }
   .js .row{ opacity:1; transform:none; transition:none }
   ::view-transition-new(root){ animation:none }

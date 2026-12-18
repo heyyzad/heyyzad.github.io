@@ -14,6 +14,7 @@ const line = { fill: 'none', stroke: 'currentColor', strokeWidth: 2 } as const;
 export const ArrowUpRight = (p: Props) => <Svg {...p}><path d="M7 17L17 7M8 7h9v9" {...line} /></Svg>;
 export const ArrowLeft = (p: Props) => <Svg {...p}><path d="M20 12H5M11 5l-7 7 7 7" {...line} /></Svg>;
 export const ArrowRight = (p: Props) => <Svg {...p}><path d="M4 12h15M13 5l7 7-7 7" {...line} /></Svg>;
+export const ArrowDown = (p: Props) => <Svg {...p}><path d="M12 4v15M5 13l7 7 7-7" {...line} /></Svg>;
 export const Close = (p: Props) => <Svg {...p}><path d="M5 5l14 14M19 5L5 19" {...line} /></Svg>;
 export const MenuLines = (p: Props) => <Svg {...p}><path d="M3 8h18M3 16h18" {...line} /></Svg>;
 
