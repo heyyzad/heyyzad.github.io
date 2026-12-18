@@ -13,7 +13,7 @@ button.lane-b{ cursor:pointer }
 .lane-go .row-plus{ display:block }
 .lane-list{ list-style:none; margin:0; padding:0 0 10px 36px }
 .lane-list li{ border-top:1px solid var(--line) }
-.lane-list button{ display:grid; grid-template-columns:26px minmax(0,1fr) auto; gap:0 8px; align-items:center; width:100%; min-height:48px; padding:8px 0; background:none; border:0; color:inherit; font:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent }
+.lane-list a{ display:grid; grid-template-columns:26px minmax(0,1fr) auto; gap:0 8px; align-items:center; width:100%; min-height:48px; padding:8px 0; background:none; border:0; color:inherit; font:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent }
 .lane-i{ font:500 11.5px/1 var(--mono); color:var(--mute) }
 .lane-w{ font-size:15.5px; font-weight:600; line-height:1.25 }
 .lane-k{ grid-column:2; font-size:13px; line-height:1.3; color:var(--mute) }

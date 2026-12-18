@@ -159,6 +159,11 @@ export const UI = {
   menu: { en: 'Menu', ms: 'Menu' },
   sections: { en: 'Sections', ms: 'Bahagian' },
   language: { en: 'Language', ms: 'Bahasa' },
+  faq: { en: 'Questions', ms: 'Soalan lazim' },
+  recruiters: { en: 'For recruiters', ms: 'Untuk perekrut' },
+  email: { en: 'Email', ms: 'Emel' },
+  workLabel: { en: 'Work you can open', ms: 'Kerja yang boleh dibuka' },
+  whoShort: { en: 'Freelance, Subang Jaya', ms: 'Freelance, Subang Jaya' },
 } satisfies Record<string, L10n>;
 
 export const STATUS: Record<Status, L10n> = {

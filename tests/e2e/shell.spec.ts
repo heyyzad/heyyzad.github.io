@@ -37,8 +37,8 @@ test('language switch goes to the twin page', async ({ page }) => {
   await page.locator('.lang a[hreflang="ms"]').click();
   await expect(page).toHaveURL(/\/ms\/work\/tradax\/$/);
   await page.locator('.lang a[hreflang="en"]').click();
-  await expect(page).toHaveURL(/\/work\/tradax\/$/);
-  expect(page.url()).not.toContain('/ms/');
+  // A plain /work\/tradax\/$/ would already match the Malay address, before the click lands.
+  await expect(page).toHaveURL((u) => u.pathname.endsWith('/work/tradax/') && !u.pathname.includes('/ms/'));
 });
 
 test('theme is remembered without a flash', async ({ page }) => {

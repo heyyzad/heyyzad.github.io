@@ -1,7 +1,7 @@
 /* lanes: tidy on small laptops and with long Malay names */
 .lane-list{ container-type:inline-size }
 @media (min-width:900px){
-  .lane-list button{ grid-template-columns:30px minmax(0,max-content) minmax(0,1fr) auto }
+  .lane-list a{ grid-template-columns:30px minmax(0,max-content) minmax(0,1fr) auto }
   .lane-w{ overflow:hidden; text-overflow:ellipsis }
   .lane-k{ grid-column:3 }
   .lane-p{ grid-column:4; justify-self:end }

@@ -40,8 +40,8 @@
 .tg-note{ max-width:400px; margin:8px 0 0; font-size:12px; color:var(--mute) }
 
 @media (hover:hover){
-  .lane-list button:hover{ background:var(--fg); color:var(--bg) }
-  .lane-list button:hover .lane-i,.lane-list button:hover .lane-k,.lane-list button:hover .lane-p{ color:inherit; border-color:currentColor }
+  .lane-list a:hover{ background:var(--fg); color:var(--bg) }
+  .lane-list a:hover .lane-i,.lane-list a:hover .lane-k,.lane-list a:hover .lane-p{ color:inherit; border-color:currentColor }
 }
 @media (min-width:900px){
   .do{ padding:110px 40px 30px }
@@ -53,7 +53,7 @@
   .lane-tools{ grid-column:2; margin-top:12px; font-size:12.5px }
   .lane-list{ padding:0; margin-top:6px }
   .lane-list li:first-child{ border-top:0 }
-  .lane-list button{ grid-template-columns:30px auto minmax(0,1fr) auto; gap:0 12px; align-items:baseline; width:calc(100% + 20px); margin:0 -10px; padding:0 10px; min-height:46px }
+  .lane-list a{ grid-template-columns:30px auto minmax(0,1fr) auto; gap:0 12px; align-items:baseline; width:calc(100% + 20px); margin:0 -10px; padding:0 10px; min-height:46px }
   .lane-w{ font-size:16.5px; white-space:nowrap }
   .lane-k{ grid-column:auto; overflow:hidden; font-size:14px; white-space:nowrap; text-overflow:ellipsis }
   .lane-p{ grid-column:auto; grid-row:auto }

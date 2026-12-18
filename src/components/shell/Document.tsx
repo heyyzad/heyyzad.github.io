@@ -11,6 +11,8 @@ import '@/styles/globals.css';
 export function Document({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
     <html lang={locale} className={fontVariables} data-theme="dark" suppressHydrationWarning>
+      {/* The App Router root layout owns <head>; the rule below is for the Pages Router. */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

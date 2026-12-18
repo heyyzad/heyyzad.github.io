@@ -8,6 +8,7 @@
 
 /* Rules the mockup did not need: things only the real site has. */
 @import './site/shell.css';
+@import './site/home.css';
 
 /* The mockup's colour and type tokens, exposed to Tailwind utilities (bg-bg, text-mute, font-display ...). */
 @theme inline {
