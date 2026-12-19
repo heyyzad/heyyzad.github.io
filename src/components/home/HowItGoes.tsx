@@ -14,7 +14,7 @@ const STEPS = [
 export function HowItGoes({ locale }: { locale: Locale }) {
   return (
     <section className="how" id="how">
-      <SecHead title={UI.s_how[locale]} count={STEPS.length} />
+      <SecHead title={UI.sHow[locale]} count={STEPS.length} />
       <div className="steps-wrap" id="stepsWrap">
         <i className="steps-line" aria-hidden="true">
           <i />

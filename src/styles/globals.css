@@ -13,6 +13,7 @@
 @import './site/reel.css';
 @import './site/project.css';
 @import './site/not-found.css';
+@import './site/reading.css';
 
 /* The mockup's colour and type tokens, exposed to Tailwind utilities (bg-bg, text-mute, font-display ...). */
 @theme inline {

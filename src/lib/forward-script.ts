@@ -1,4 +1,5 @@
 import type { Locale } from '@/content/types';
+import { inlineJson } from './inline-json';
 import { OLD_KEYS } from './pages';
 import { homeHref, projectHref, siteHref } from './paths';
 
@@ -12,7 +13,7 @@ export function forwardScript(locale: Locale): string {
   const to = Object.fromEntries(Object.entries(OLD_KEYS).map(([key, slug]) => [key, siteHref(projectHref(slug, locale))]));
   const home = siteHref(homeHref(locale));
   return (
-    `(function(){var t=${JSON.stringify(to)},p=location.pathname,k=location.hash.slice(1);` +
-    `if((p===${JSON.stringify(home)}||p===${JSON.stringify(home + 'index.html')})&&Object.prototype.hasOwnProperty.call(t,k))location.replace(t[k])})()`
+    `(function(){var t=${inlineJson(to)},p=location.pathname,k=location.hash.slice(1);` +
+    `if((p===${inlineJson(home)}||p===${inlineJson(home + 'index.html')})&&Object.prototype.hasOwnProperty.call(t,k))location.replace(t[k])})()`
   );
 }

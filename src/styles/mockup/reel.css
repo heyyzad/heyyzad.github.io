@@ -4,7 +4,7 @@
 .reel-top{ display:block }
 .reel-count{ position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 .reel-ticks{ display:grid; grid-template-columns:repeat(var(--n,6),minmax(0,1fr)); gap:6px }
-.reel-ticks button{ height:34px; padding:9px 0 0; background:none; border:0; border-top:2px solid var(--line); color:var(--mute); font:500 12px/1 var(--mono); text-align:left; cursor:pointer; transition:color .3s,border-color .3s }
+.reel-ticks button{ height:40px; padding:9px 0 0; background:none; border:0; border-top:2px solid var(--line); color:var(--mute); font:500 12px/1 var(--mono); text-align:left; cursor:pointer; transition:color .3s,border-color .3s }
 .reel-ticks button[aria-current="true"]{ border-top-color:var(--fg); color:var(--fg) }
 .reel-name{ display:flex; align-items:flex-end; height:.84em; margin:8px 0 0; font:900 clamp(50px,17vw,84px)/.84 var(--display); text-transform:uppercase; white-space:nowrap }
 .reel-name span{ display:block; line-height:.84 }

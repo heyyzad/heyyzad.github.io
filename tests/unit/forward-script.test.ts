@@ -36,3 +36,12 @@ describe('forwardScript', () => {
     expect(run(en, siteHref('/ms/'), '#care')).toBeNull();
   });
 });
+
+describe('inlineJson', () => {
+  it('cannot close the script tag it sits in', async () => {
+    const { inlineJson } = await import('@/lib/inline-json');
+    const out = inlineJson({ k: '</script><script>alert(1)</script>' });
+    expect(out).not.toContain('<');
+    expect(JSON.parse(out)).toEqual({ k: '</script><script>alert(1)</script>' });
+  });
+});

@@ -1,13 +1,14 @@
 import { ArrowUpRight } from '@/components/icons';
 import type { Locale } from '@/content/types';
 import { UI } from '@/content/ui';
-import { type Topic, waHref } from '@/lib/wa';
+import { type Topic, waHref, waProjectHref } from '@/lib/wa';
 
-type Props = { locale: Locale; size: 'bar' | 'compact' | 'big'; topic?: Topic };
+/** project: the name of the project page it sits on. */
+type Props = { locale: Locale; size: 'bar' | 'compact' | 'big'; topic?: Topic; project?: string };
 
 /** WhatsApp in the site's own button style: a live dot, a word, an arrow. No logo. */
-export function WaButton({ locale, size, topic }: Props) {
-  const href = waHref(locale, topic);
+export function WaButton({ locale, size, topic, project }: Props) {
+  const href = project ? waProjectHref(locale, project) : waHref(locale, topic);
   if (size === 'big') {
     return (
       <a className="btn btn-big" id="waLink" href={href} target="_blank" rel="noopener">

@@ -13,12 +13,13 @@ export function HomeEffects({ text }: { text: BarText }) {
     document.documentElement.classList.add('app-ready');
     const reduced = prefersReducedMotion();
     const scroll = new HomeScroll(text, reduced);
-    const stopReveal = startReveal(reduced);
-    const stopArrival = startArrival();
+    const arrival = startArrival();
+    // Landing back at a place: the rows there are simply shown, not risen a second time.
+    const stopReveal = startReveal(reduced || arrival.landed);
     return () => {
       scroll.destroy();
       stopReveal();
-      stopArrival();
+      arrival.stop();
     };
   }, [text]);
   return null;

@@ -16,8 +16,8 @@ export const UI = {
     ms: 'Freelance perisian dan infrastruktur, Subang Jaya',
   },
   sWork: { en: 'Work', ms: 'Kerja' },
-  s_do: { en: 'What I do', ms: 'Apa saya buat' },
-  s_more: { en: 'Internal systems', ms: 'Sistem dalaman' },
+  sDo: { en: 'What I do', ms: 'Apa saya buat' },
+  sMore: { en: 'Internal systems', ms: 'Sistem dalaman' },
   lGoal: { en: 'Objective', ms: 'Objektif' },
   lRole: { en: 'My role', ms: 'Peranan saya' },
   lWhy: { en: 'Design decision', ms: 'Keputusan reka bentuk' },
@@ -44,8 +44,8 @@ export const UI = {
   projects: { en: 'projects', ms: 'projek' },
   project1: { en: 'project', ms: 'projek' },
   priv: { en: 'internal', ms: 'dalaman' },
-  s_how: { en: 'How I work', ms: 'Proses kerja' },
-  s_contact: { en: 'Contact', ms: 'Hubungi' },
+  sHow: { en: 'How I work', ms: 'Proses kerja' },
+  sContact: { en: 'Contact', ms: 'Hubungi' },
   msgBase: {
     en: 'Hi Haizad, I came across your portfolio.',
     ms: 'Salam Haizad, saya telah melihat portfolio anda.',
@@ -61,6 +61,11 @@ export const UI = {
   msgCare: {
     en: " I'd like to discuss servers, VMs or monitoring.",
     ms: ' Saya ingin berbincang tentang server, VM atau pemantauan.',
+  },
+  /** {name} becomes the project's name. */
+  msgProject: {
+    en: ' I saw your {name} project and would like to discuss something similar.',
+    ms: ' Saya telah melihat projek {name} anda dan ingin berbincang tentang projek yang serupa.',
   },
   msgNone: { en: " I'd like to discuss a project.", ms: ' Saya ingin berbincang tentang satu projek.' },
   waTalk: { en: "Let's talk", ms: 'Jom bincang' },

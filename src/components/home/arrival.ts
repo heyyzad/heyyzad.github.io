@@ -10,7 +10,8 @@ const PLACE = /^#(work|more)-[a-z0-9-]+$/;
 /** Signs that the visitor has taken over the scrolling. */
 const MOVES = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
 
-export function startArrival(): () => void {
+/** landed: the page opened at a place (back from a project, or a #work-/#more- address), not at the top. */
+export function startArrival(): { stop: () => void; landed: boolean } {
   let frame = 0;
   let unwatch = () => {};
   const y = takeReturn();
@@ -37,9 +38,11 @@ export function startArrival(): () => void {
     if (a && a.target !== '_blank' && PROJECT.test(new URL(a.href).pathname)) leaveHome(scrollY);
   };
   document.addEventListener('click', onClick, true);
-  return () => {
+  const landed = y !== null || PLACE.test(location.hash);
+  const stop = () => {
     cancelAnimationFrame(frame);
     unwatch();
     document.removeEventListener('click', onClick, true);
   };
+  return { stop, landed };
 }

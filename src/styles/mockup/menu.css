@@ -12,7 +12,7 @@
 @media (min-width:900px){
   .bar-who{ font-size:14px }
   .bar-nav{ display:flex; gap:26px; margin-left:34px }
-  .bar-nav a{ display:inline-flex; align-items:center; height:40px; color:var(--mute); font-size:14px; text-decoration:none; white-space:nowrap }
+  .bar-nav a{ display:inline-flex; align-items:center; justify-content:center; height:40px; min-width:40px; color:var(--mute); font-size:14px; text-decoration:none; white-space:nowrap }
   .bar-nav a[aria-current="true"]{ color:var(--fg); text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1.5px }
   @media (max-width:1023px){ .bar{ padding:0 28px } .bar-nav{ gap:16px; margin-left:18px } .bar-nav a{ font-size:13.5px } }
   .echo{ -webkit-text-stroke-width:2px }

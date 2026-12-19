@@ -5,7 +5,7 @@ import { SECTIONS, type SectionId } from '@/components/shell/sections';
 import { PROJECTS } from '@/content/projects';
 import type { Locale } from '@/content/types';
 import { SKILL_RIBBON, TOOL_RIBBON, UI } from '@/content/ui';
-import { faqLd, personLd, websiteLd } from '@/lib/seo';
+import { faqLd, personLd, profileLd, websiteLd } from '@/lib/seo';
 import { Background } from './Background';
 import { Contact } from './Contact';
 import { Faq } from './Faq';
@@ -47,7 +47,7 @@ export function Home({ locale }: { locale: Locale }) {
       <Footer locale={locale} />
       <FloatingWa locale={locale} />
       <HomeEffects text={barText} />
-      <JsonLd data={[personLd(), websiteLd(), faqLd(locale)]} />
+      <JsonLd data={[personLd(), websiteLd(), profileLd(locale), faqLd(locale)]} />
     </>
   );
 }

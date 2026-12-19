@@ -11,9 +11,9 @@ import { BUILDS, filesIn } from './helpers';
 const SITE_FILE = /(?<=["'(=\s,])((?:\/[\w-]+)*?)\/(?:_next|img|og)\/[^"')\s,]*/g;
 
 describe.each(BUILDS)('base path in $dir', ({ dir, base }) => {
-  it('every HTML, CSS and JS reference to a site file sits under this build base path, and no other', () => {
+  it('every HTML, CSS, JS and route-data (.txt) reference to a site file sits under this build base path, and no other', () => {
     let seen = 0;
-    const bad = filesIn(dir, ['.html', '.css', '.js']).flatMap((file) => {
+    const bad = filesIn(dir, ['.html', '.css', '.js', '.txt']).flatMap((file) => {
       const refs = [...fs.readFileSync(file, 'utf8').matchAll(SITE_FILE)];
       seen += refs.length;
       const wrong = refs.filter((m) => m[1] !== base);

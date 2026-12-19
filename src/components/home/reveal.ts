@@ -22,8 +22,9 @@ export function startReveal(reduced: boolean): () => void {
       { threshold },
     );
     for (const el of els) {
-      // Already on screen (or motion is reduced): show it now, with no rise.
-      if (reduced || el.getBoundingClientRect().top < innerHeight) el.classList.add('in');
+      // Already on screen (or motion is reduced, or the visitor is landing back): show it now, with no rise.
+      // 'now' also stops the fade: after the first visit the hiding 'js' class is already on.
+      if (reduced || el.getBoundingClientRect().top < innerHeight) el.classList.add('in', 'now');
       else io.observe(el);
     }
     watchers.push(io);

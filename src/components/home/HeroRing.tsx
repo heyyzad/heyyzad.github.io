@@ -25,7 +25,6 @@ export type HeroItem = {
 
 export type HeroLabels = { ring: string; prev: string; next: string; hint: string; lede: string; open: string; all: string };
 
-const LETTERS = [...'Haizad'];
 const ECHOES = 3;
 /** The two faded screens on the floor (phones only) show these projects. */
 const FAR = [1, 3];
@@ -33,6 +32,8 @@ const FAR = [1, 3];
 /** The hero: six real screens turning round the name, and a caption for the one in front. */
 export function HeroRing({ items, labels, fullName }: { items: HeroItem[]; labels: HeroLabels; fullName: string }) {
   const root = useRef<HTMLElement>(null);
+  // The big word is his first name, one letter per span so each can swing.
+  const letters = [...fullName.split(' ')[0]];
   const orbit = useRef<Orbit | null>(null);
   const caption = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -97,15 +98,16 @@ export function HeroRing({ items, labels, fullName }: { items: HeroItem[]; label
           <div className="name-wrap">
             {Array.from({ length: ECHOES }, (_, q) => (
               <div className="echo" aria-hidden="true" key={q}>
-                {LETTERS.map((ch, k) => (
+                {letters.map((ch, k) => (
                   <span key={k}>{ch}</span>
                 ))}
               </div>
             ))}
             <h1 className="name" id="name">
-              <span className="sr">{fullName}</span>
+              {/* The space keeps the name a separate word for search engines, which ignore aria-hidden. */}
+              <span className="sr">{fullName} </span>
               <span aria-hidden="true">
-                {LETTERS.map((ch, k) => (
+                {letters.map((ch, k) => (
                   <span className="l" style={{ '--i': k } as CSSProperties} key={k}>
                     <b>{ch}</b>
                   </span>

@@ -296,18 +296,25 @@ test('the two-server demo moves the machines and back', async ({ page }) => {
   expect(await inB()).toBe(3);
 });
 
-test('the first phone capture, the largest thing on a phone, loads at once and first', async ({ page }) => {
-  await page.goto('work/tingkap-travel/');
-  const loading = (dev: string) =>
-    page.locator(`.v-cap[data-for="${dev}"] .v-page img`).evaluateAll((imgs) =>
-      imgs.map((i) => `${i.getAttribute('loading')}/${i.getAttribute('fetchpriority') ?? 'auto'}`),
-    );
-  const phone = await loading('m');
-  expect(phone[0]).toBe('eager/high');
-  expect(phone.slice(1).every((l) => l === 'lazy/auto')).toBe(true);
-  // The desktop capture stays lazy: on a phone it is hidden and must not be fetched.
-  expect((await loading('d')).every((l) => l === 'lazy/auto')).toBe(true);
-});
+for (const [label, width, dev] of [
+  ['phone', 390, 'm'],
+  ['desktop', 1440, 'd'],
+] as const) {
+  test(`${label}: the first capture this screen shows is fetched first, the other device's not at all`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const fetched: string[] = [];
+    page.on('request', (r) => r.resourceType() === 'image' && fetched.push(r.url()));
+    await page.goto('work/tingkap-travel/');
+    await live(page);
+    const first = await page.locator(`.v-cap[data-for="${dev}"] .v-page img`).first().getAttribute('src');
+    const other = await page.locator(`.v-cap[data-for="${dev === 'm' ? 'd' : 'm'}"] .v-page img`).first().getAttribute('src');
+    // Named in the page head, so it is fetched before any script runs, at high priority, on its own screen width only.
+    const preload = page.locator(`head link[rel="preload"][as="image"][href="${first}"]`);
+    await expect(preload).toHaveAttribute('fetchpriority', 'high');
+    expect(fetched.map((u) => new URL(u).pathname)).toContain(first);
+    expect(fetched.map((u) => new URL(u).pathname)).not.toContain(other);
+  });
+}
 
 test.describe('leaving a project page, twice in a row', () => {
   for (const how of ['a double click on Close', 'Escape pressed twice'] as const) {
@@ -351,3 +358,43 @@ test.describe('arrow keys that belong to something else', () => {
     await expect(page).toHaveURL(/\/work\/permit-approval-system\/$/);
   });
 });
+
+test('WhatsApp on a project page names the project, so the first message says what the visitor wants', async ({ page }) => {
+  for (const [path, words] of [
+    ['work/tingkap-travel/', 'Tingkap Travel'],
+    ['ms/work/server-care/', 'projek Penjagaan server'],
+  ] as const) {
+    await page.goto(path);
+    const href = (await page.locator('.v-bar .bar-wa').getAttribute('href'))!;
+    expect(decodeURIComponent(new URL(href).searchParams.get('text')!)).toContain(words);
+  }
+});
+
+test('back on the home page, the rows where the visitor lands are simply there (no second entrance)', async ({ page }) => {
+  await page.goto('./');
+  await settle(page);
+  await page.evaluate(() => document.getElementById('more-server-care')!.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForTimeout(900);
+  await page.click('#more-server-care a.row-b');
+  await live(page);
+  await page.click('.v-close');
+  await page.waitForFunction(() => !!document.getElementById('more-server-care'));
+  await page.waitForTimeout(120);
+  expect(await page.evaluate(() => getComputedStyle(document.getElementById('more-server-care')!).opacity)).toBe('1');
+});
+
+for (const width of [900, 1024, 1180, 1280]) {
+  test(`small laptop ${width}px: the whole project view fits the screen, nothing cut off on the right`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 768 });
+    await page.goto('work/tingkap-travel/');
+    await live(page);
+    const over = await page.evaluate((w) => {
+      const sel = '.v-stage, #vScroll, .v-close, .v-dev button, .v-live, .lang a, .theme, .v-bar a, .v-bar button';
+      return [...document.querySelectorAll<HTMLElement>(sel)]
+        .filter((e) => e.offsetParent)
+        .filter((e) => e.getBoundingClientRect().right > w + 0.5)
+        .map((e) => `${e.className || e.tagName}: ${Math.round(e.getBoundingClientRect().right)}`);
+    }, width);
+    expect(over).toEqual([]);
+  });
+}

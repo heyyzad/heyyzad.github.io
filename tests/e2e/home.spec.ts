@@ -155,3 +155,46 @@ test('arriving at a project row, the page does not pull back a visitor who has s
   const top = await page.evaluate(() => document.getElementById('more-server-care')!.getBoundingClientRect().top);
   expect(top).toBeLessThan(-300);
 });
+
+const LONG_TEXT = ['.about p', '.faq-a', '.grp-d', '.step p'];
+const align = (page: import('@playwright/test').Page) =>
+  page.evaluate((sels) => sels.map((s) => `${s} ${getComputedStyle(document.querySelector(s)!).textAlign}`), LONG_TEXT);
+
+test.describe('reading layout, desktop', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('long paragraphs are justified', async ({ page }) => {
+    await page.goto('./');
+    expect(await align(page)).toEqual(LONG_TEXT.map((s) => `${s} justify`));
+  });
+
+  test('an open answer sits beside its question, and section intros use the right-hand column', async ({ page }) => {
+    await page.goto('./');
+    await page.locator('#faq summary').first().click();
+    const r = await page.evaluate(() => {
+      const q = document.querySelector('#faq .faq-t')!.getBoundingClientRect();
+      const a = document.querySelector('#faq .faq-a')!.getBoundingClientRect();
+      const intro = document.querySelector('#more .grp-d')!.getBoundingClientRect();
+      const sec = document.querySelector('#more .sec-h')!.getBoundingClientRect();
+      return { qTop: q.top, aTop: a.top, qRight: q.right, aLeft: a.left, introLeft: intro.left - sec.left, introRight: sec.right - intro.right, secW: sec.width };
+    });
+    expect(Math.abs(r.aTop - r.qTop)).toBeLessThan(24);
+    expect(r.aLeft).toBeGreaterThan(r.qRight);
+    expect(r.introLeft).toBeGreaterThan(r.secW * 0.35);
+    expect(r.introRight).toBeLessThan(2);
+  });
+});
+
+test.describe('reading layout, phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('paragraphs stay ranged left (justify leaves gaps on short lines), answers under questions', async ({ page }) => {
+    await page.goto('./');
+    expect((await align(page)).every((s) => / (start|left)$/.test(s))).toBe(true);
+    await page.locator('#faq summary').first().click();
+    const below = await page.evaluate(
+      () => document.querySelector('#faq .faq-a')!.getBoundingClientRect().top >= document.querySelector('#faq .faq-q')!.getBoundingClientRect().bottom - 1,
+    );
+    expect(below).toBe(true);
+  });
+});

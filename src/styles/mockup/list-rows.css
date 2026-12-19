@@ -8,5 +8,5 @@
 .row-stack .row-plus-n{ padding-inline:2px; border-color:transparent; color:var(--mute) }
 .row-skills{ display:block; margin-top:8px; font-size:13px; line-height:1.45; color:var(--mute) }
 .also{ display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; margin:12px 0 0; font-size:14px; color:var(--mute) }
-.also a{ display:inline-flex; align-items:center; min-height:40px; color:var(--fg); text-underline-offset:4px }
+.also a{ display:inline-flex; align-items:center; justify-content:center; min-height:40px; min-width:40px; color:var(--fg); text-underline-offset:4px }
 .also i{ font-style:normal; color:var(--line) }

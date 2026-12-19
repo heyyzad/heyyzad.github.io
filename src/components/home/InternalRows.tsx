@@ -15,7 +15,7 @@ export function InternalRows({ locale }: { locale: Locale }) {
   const first = PROJECTS.length - internal.length;
   return (
     <section className="more" id="more">
-      <SecHead title={UI.s_more[locale]} count={internal.length} />
+      <SecHead title={UI.sMore[locale]} count={internal.length} />
       <p className="grp-d">{UI.moreIntro[locale]}</p>
       <ol className="rows" id="rowsPriv">
         {internal.map((p, i) => (

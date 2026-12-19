@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { preload } from 'react-dom';
 import { Picture } from '@/components/Picture';
 import type { Strip } from '@/content/types';
-import { WIDE } from '@/lib/media';
+import { NARROW, WIDE } from '@/lib/media';
+import { imageSrc } from '@/lib/paths';
 import { type Device, useViewer } from './viewer-state';
 
 export type CapturePage = { key: string; label: string; d: Strip; m: Strip };
@@ -30,6 +32,12 @@ export function Captures({ pages, name, link, labels }: { pages: CapturePage[]; 
     if (info && scroller.current!.scrollTop > 30 && !matchMedia(WIDE).matches) setInfo(false);
   };
 
+  // The first slice each screen shows is its largest paint: named in the page head, high priority, and only on
+  // the screen width that shows it (the pictures themselves stay lazy, so the hidden device is never fetched).
+  const first = pages[0];
+  preload(imageSrc(first.d.files[0].f), { as: 'image', fetchPriority: 'high', media: WIDE });
+  preload(imageSrc(first.m.files[0].f), { as: 'image', fetchPriority: 'high', media: NARROW });
+
   return (
     <div className="v-scroll" id="vScroll" tabIndex={0} ref={scroller} onScroll={onScroll}>
       {(['d', 'm'] as const).map((d) => (
@@ -42,9 +50,6 @@ export function Captures({ pages, name, link, labels }: { pages: CapturePage[]; 
                 width={WIDTH[d]}
                 height={s.h}
                 alt={k ? '' : `${labels.alt}${name}, ${p.label}`}
-                // The first phone slice is the largest paint on phones. The desktop one stays lazy:
-                // phones hide it, and an eager picture is fetched even when hidden.
-                priority={d === 'm' && k === 0}
               />
             ))}
           </div>

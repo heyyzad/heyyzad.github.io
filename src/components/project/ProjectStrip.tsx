@@ -1,5 +1,6 @@
 import { ArrowUpRight } from '@/components/icons';
 import { WaButton } from '@/components/shell/WaButton';
+import { projectName } from '@/content/projects';
 import type { Locale, Project } from '@/content/types';
 import { UI } from '@/content/ui';
 import { projectHref } from '@/lib/paths';
@@ -32,7 +33,7 @@ export function ProjectStrip({ project: p, locale, home }: { project: Project; l
         </a>
       )}
       <Prefs locale={locale} path={projectHref(p.slug, locale)} place="strip" />
-      <WaButton locale={locale} size="compact" />
+      <WaButton locale={locale} size="compact" project={projectName(p, locale)} />
     </div>
   );
 }

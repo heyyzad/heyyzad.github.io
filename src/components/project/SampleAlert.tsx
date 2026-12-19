@@ -1,18 +1,20 @@
-/** The server monitor's real message format, with made-up values. Kept in English, as the alerts are sent. */
+import { SAMPLE_ALERT as A } from '@/content/samples';
+
+/** Two alert messages as they arrive in the chat: the problem, then the all-clear. */
 export function SampleAlert({ note }: { note: string }) {
   return (
     <>
       <div className="tg">
-        <div className="tg-h">Server alerts</div>
+        <div className="tg-h">{A.chat}</div>
         <p className="tg-m">
-          <b>{'\u{1F534} CRITICAL: Disk almost full: web-01'}</b>
-          {'\nServer: web-01 · 14 Dec 2026, 09:35\n\n• Used: 91% of 160 GB\n• Threshold: 85%'}
-          <small>09:35</small>
+          <b>{A.problem.head}</b>
+          {A.problem.body}
+          <small>{A.problem.time}</small>
         </p>
         <p className="tg-m ok">
-          <b>{'\u2705 RESOLVED: Disk almost full: web-01'}</b>
-          {'\nServer: web-01 · 14 Dec 2026, 10:10\n\n• Duration: 35 min'}
-          <small>10:10</small>
+          <b>{A.resolved.head}</b>
+          {A.resolved.body}
+          <small>{A.resolved.time}</small>
         </p>
       </div>
       <p className="tg-note">{note}</p>

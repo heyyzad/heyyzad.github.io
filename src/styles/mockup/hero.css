@@ -36,7 +36,7 @@
 
 .arrow{ position:absolute; bottom:0; z-index:6; display:grid; place-items:center; width:44px; height:44px; background:var(--bg); border:1px solid var(--fg); color:var(--fg); cursor:pointer }
 .arrow-prev{ left:16px } .arrow-next{ right:16px }
-.hint{ position:absolute; left:0; right:0; bottom:16px; margin:0; font:500 11.5px/1 var(--mono); color:var(--mute); text-align:center; pointer-events:none; transition:opacity .5s }
+.hint{ position:absolute; left:0; right:0; bottom:16px; margin:0; font:500 12px/1 var(--mono); color:var(--mute); text-align:center; pointer-events:none; transition:opacity .5s }
 .hint.is-off{ opacity:0 }
 
 .cap{ display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:start; padding:11px 0; border-top:1px solid var(--fg); border-bottom:1px solid var(--line) }

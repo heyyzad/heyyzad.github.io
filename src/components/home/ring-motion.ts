@@ -2,7 +2,7 @@
 // tested on its own. Numbers are the approved mockup's. Angles are degrees.
 // step(1) brings the next project to the front, step(-1) the previous one.
 
-const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
+import { clamp } from '@/lib/format';
 
 /** An angle folded into -180..180. */
 export const norm = (a: number): number => ((((a + 180) % 360) + 360) % 360) - 180;

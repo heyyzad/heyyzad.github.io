@@ -21,7 +21,7 @@ export function WhatIDo({ locale }: { locale: Locale }) {
   }));
   return (
     <section className="do" id="do">
-      <SecHead title={UI.s_do[locale]} count={LANES.length} />
+      <SecHead title={UI.sDo[locale]} count={LANES.length} />
       <p className="grp-d">{UI.doIntro[locale]}</p>
       <Lanes
         lanes={lanes}

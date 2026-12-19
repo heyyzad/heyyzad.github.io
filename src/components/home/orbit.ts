@@ -1,5 +1,5 @@
-// The hero ring on the page: sizes it to the screen, turns pointer and key
-// input into RingMotion calls, and writes transforms once a frame. React
+// The hero ring on the page: sizes it to the screen and writes transforms
+// once a frame; pointer and key input is in ring-input.ts. React
 // renders the markup once; this class only moves it. Ported from the approved
 // mockup (orbitLayout, orbitTick and the drag handlers), numbers unchanged.
 
@@ -7,6 +7,7 @@ import { clamp } from '@/lib/format';
 import { WIDE } from '@/lib/media';
 import { onFrame } from './frame';
 import { watchHold } from './ring-hold';
+import { listenRingInput } from './ring-input';
 import { RingMotion } from './ring-motion';
 
 const RAD = Math.PI / 180;
@@ -19,7 +20,6 @@ const FAR = [
 ] as const;
 
 type Card = { el: HTMLElement; shade: HTMLElement; sheen: HTMLElement };
-type Press = { id: number; x: number; y: number; lx: number; lt: number; v: number; on: boolean; card: number };
 
 export class Orbit {
   /** A different project has come to the front. */
@@ -49,7 +49,6 @@ export class Orbit {
   private introShown = false;
   private live = false;
   private visible = true;
-  private press: Press | null = null;
   private readonly off: (() => void)[] = [];
 
   constructor(private readonly root: HTMLElement, count: number, private readonly opts: { reduced: boolean }) {
@@ -228,83 +227,19 @@ export class Orbit {
 
     this.off.push(watchHold(this.root, (held) => m.hold(held)));
 
-    // Mouse parallax (none with reduced motion).
-    on(scene, 'pointermove', (e) => {
-      if (e.pointerType !== 'mouse' || this.opts.reduced) return;
-      const r = scene.getBoundingClientRect();
-      this.look.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      this.look.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
-    });
-    on(scene, 'pointerleave', () => {
-      this.look.tx = 0;
-      this.look.ty = 0;
-    });
-
-    // Drag to turn; a tap without a drag opens the device tapped.
-    on(scene, 'pointerdown', (e) => {
-      const target = e.target as Element;
-      if (e.button > 0 || target.closest('.arrow')) return;
-      const card = target.closest<HTMLElement>('.o-card');
-      this.press = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, lt: performance.now(), v: 0, on: false, card: card ? Number(card.dataset.i) : -1 };
-      m.grab();
-    });
-    on(window, 'pointermove', (e) => {
-      const d = this.press;
-      if (!d || e.pointerId !== d.id) return;
-      const dx = e.clientX - d.x;
-      const dy = e.clientY - d.y;
-      if (!d.on) {
-        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
-          d.on = true;
-          scene.classList.add('is-drag');
-          this.hideHint();
-          try {
-            scene.setPointerCapture(d.id);
-          } catch {
-            // The pointer may already be gone; the drag still works without capture.
-          }
-        } else if (Math.abs(dy) > 14) {
-          // A scroll, not a drag.
-          this.press = null;
-          m.cancel();
-          return;
-        } else return;
-      }
-      m.dragTo(dx * this.g.k);
-      const t = performance.now();
-      if (t > d.lt) {
-        d.v += (((e.clientX - d.lx) * this.g.k) / ((t - d.lt) / 1000) - d.v) * 0.5;
-        d.lx = e.clientX;
-        d.lt = t;
-      }
-    });
-    const end = (e: PointerEvent) => {
-      const d = this.press;
-      if (!d || e.pointerId !== d.id) return;
-      this.press = null;
-      scene.classList.remove('is-drag');
-      if (!d.on) {
-        m.cancel();
-        const still = Math.abs(e.clientX - d.x) < 8 && Math.abs(e.clientY - d.y) < 8;
-        if (e.type === 'pointerup' && d.card > -1 && still) {
-          this.hideHint();
-          this.onOpen?.(d.card);
-        }
-        return;
-      }
-      m.release(performance.now() - d.lt > 90 ? 0 : d.v);
-    };
-    on(window, 'pointerup', end);
-    on(window, 'pointercancel', end);
-
-    on(scene, 'keydown', (e) => {
-      if (e.target !== scene) return;
-      if (e.key === 'ArrowRight') this.step(1);
-      else if (e.key === 'ArrowLeft') this.step(-1);
-      else if (e.key === 'Enter' || e.key === ' ') this.onOpen?.(this.front);
-      else return;
-      e.preventDefault();
-    });
+    this.off.push(
+      listenRingInput({
+        scene,
+        m,
+        reduced: this.opts.reduced,
+        look: this.look,
+        k: () => this.g.k,
+        front: () => this.front,
+        step: (dir) => this.step(dir),
+        open: (i) => this.onOpen?.(i),
+        hideHint: () => this.hideHint(),
+      }),
+    );
 
     // Runs only while the hero is near the screen and the menu is closed.
     const seen = new IntersectionObserver(([en]) => (this.visible = en.isIntersecting), { rootMargin: '120px' });

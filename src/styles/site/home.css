@@ -24,3 +24,7 @@ a.row-b,.lane-list a{ text-decoration:none }
   .faq-q{ grid-template-columns:36px minmax(0,1fr) 16px; gap:22px; min-height:66px; font-size:19px }
   .faq-a{ padding-left:58px; font-size:16px }
 }
+
+/* Rows and headings shown at once (on screen at load, reduced motion, landing
+   back from a project) appear without the rise. See home/reveal.ts. */
+.js .row.now,.js .now .rise > span{ transition:none }

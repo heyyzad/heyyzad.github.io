@@ -1,0 +1,34 @@
+/* Long paragraphs: justified from tablet width up. On phones the lines are too
+   short (about 40 characters) and justifying would open wide gaps between
+   words, so they stay ranged left. Line length stays capped (34 to 38em,
+   about 70 characters) for comfortable reading. */
+@media (min-width:600px){
+  .about p,.faq-a,.grp-d,.step p,.flow-s p,.lede,.reel-desc{ text-align:justify; hyphens:auto; text-wrap:pretty }
+}
+
+/* Wide screens: the capped paragraphs would leave the right half empty. */
+@media (min-width:1024px){
+  /* A section's intro sits in the right-hand column, under the heading's line. */
+  .grp-d{ margin-left:auto; max-width:38em }
+  /* Questions on the left, an opened answer beside its question. Floats, not
+     grid: browsers differ in how they lay out the inside of <details>. */
+  .faq-i{ display:flow-root }
+  .faq-q{ float:left; width:calc(45% - 24px) }
+  .faq-a{ margin-left:45%; max-width:38em; padding:21px 0 22px }
+}
+
+/* "Questions" is the longest single word among the section titles: at 24vw it
+   no longer fits beside its count on a 360px phone. */
+.faq .sec-h h2{ font-size:clamp(64px,21.5vw,170px) }
+
+/* Project view, side-by-side layout (900px up): the main column must be
+   allowed to shrink below its toolbar's width, or the right side (BM, theme,
+   WhatsApp, the screenshot) is pushed off small laptop screens. Below 1200px
+   the address box gives way first; the buttons keep their size. */
+@media (min-width:900px){
+  .v-main{ min-width:0 }
+}
+@media (min-width:900px) and (max-width:1199.98px){
+  .v-url{ display:none }
+  .v-bar{ gap:8px }
+}

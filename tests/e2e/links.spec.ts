@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { env } from '../../src/lib/env';
+
+const BASE = env.basePath;
 
 test.describe('old links from the first version of the site', () => {
   test('#care opens the server care page, and Back does not return to the old address', async ({ page }) => {
@@ -32,7 +35,7 @@ test.describe('old links from the first version of the site', () => {
     for (const hash of ['#contact', '#work', '#nothing-here']) {
       await page.goto(`./${hash}`);
       await page.waitForTimeout(400);
-      expect(new URL(page.url()).pathname).toMatch(/\/portfolio\/$/);
+      expect(new URL(page.url()).pathname).toBe(`${BASE}/`);
       expect(new URL(page.url()).hash).toBe(hash);
     }
   });
@@ -44,8 +47,8 @@ test.describe('not-found page', () => {
     expect(res?.status()).toBe(404);
     await expect(page.locator('h1')).toContainText('Page not found');
     await expect(page.locator('main')).toContainText('Halaman tidak dijumpai');
-    await expect(page.locator('main a[href$="/portfolio/"]')).toBeVisible();
-    await expect(page.locator('main a[href$="/portfolio/ms/"]')).toBeVisible();
+    await expect(page.locator(`main a[href="${BASE}/"]`)).toBeVisible();
+    await expect(page.locator(`main a[href="${BASE}/ms/"]`)).toBeVisible();
     const look = await page.evaluate(() => ({
       theme: document.documentElement.dataset.theme,
       bg: getComputedStyle(document.body).backgroundColor,

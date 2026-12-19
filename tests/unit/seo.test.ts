@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PROJECTS } from '@/content/projects';
 import { LOCALES, type Locale } from '@/content/types';
 import { env } from '@/lib/env';
-import { faqLd, pageMetadata, personLd, projectLd, websiteLd } from '@/lib/seo';
+import { faqLd, pageMetadata, personLd, profileLd, projectLd, websiteLd } from '@/lib/seo';
 
 const pages = LOCALES.flatMap((locale) => [
   { locale, slug: undefined as string | undefined },
@@ -43,6 +43,23 @@ describe('structured data', () => {
     expect(get(p, 'name')).toBe('Haizad Hamsi');
     expect(get(p, 'address.addressLocality')).toBe('Subang Jaya');
     expect(get(p, 'sameAs')).toEqual(expect.arrayContaining(['https://github.com/heyyzad', 'https://www.linkedin.com/in/haizadhamsi/']));
+  });
+
+  it('marks the home page as his profile page, and every page points at the same person', () => {
+    const id = get(personLd(), '@id');
+    expect(id).toBe(env.siteUrl + '#person');
+    for (const locale of LOCALES) {
+      expect(get(profileLd(locale), '@type')).toBe('ProfilePage');
+      expect(get(profileLd(locale), 'mainEntity.@id')).toBe(id);
+    }
+    expect(get(websiteLd(), 'publisher.@id')).toBe(id);
+    expect(get(projectLd(PROJECTS[0], 'en'), 'creator.@id')).toBe(id);
+  });
+
+  it('gives search engines and assistants the WhatsApp number, languages and area served', () => {
+    expect(get(personLd(), 'telephone')).toBe('+601156431284');
+    expect(get(personLd(), 'knowsLanguage')).toEqual(['en', 'ms']);
+    expect(get(personLd(), 'areaServed.name')).toBe('Malaysia');
   });
 
   it('describes the site, every project and the questions', () => {

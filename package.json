@@ -11,7 +11,8 @@
     "test:build": "node scripts/build-both.mjs && vitest run tests/build",
     "test:perf": "playwright test -c playwright.perf.config.ts",
     "og": "node scripts/og.mjs",
-    "check": "tsc --noEmit && eslint && npm test && npm run test:build && npm run build && node scripts/scan-public.mjs . out && playwright test"
+    "check": "tsc --noEmit && eslint && npm test && npm run test:build && npm run build && node scripts/scan-public.mjs . out && playwright test",
+    "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -30,5 +31,8 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

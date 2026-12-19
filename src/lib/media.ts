@@ -16,6 +16,8 @@ export function useMedia(query: string): boolean {
 }
 
 export const WIDE = '(min-width:900px)';
+/** The opposite of WIDE. */
+export const NARROW = '(max-width:899.98px)';
 
 export const prefersReducedMotion = (): boolean => matchMedia('(prefers-reduced-motion:reduce)').matches;
 

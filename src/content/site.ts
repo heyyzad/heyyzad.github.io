@@ -6,6 +6,14 @@ export const SITE = {
   /** As on the CV; used in structured data only. */
   fullName: 'Mohammad Haizad bin Hamsi',
   tagline: UI.who,
+  /** For search results and AI assistants: who he is and what he does, in one line. */
+  description: {
+    en: 'Haizad Hamsi, freelance software developer in Subang Jaya: websites, business systems, integration, and server setup and monitoring across Malaysia.',
+    ms: 'Haizad Hamsi, pembangun perisian freelance di Subang Jaya: laman web, sistem perniagaan, integrasi, serta penyediaan dan pemantauan server di seluruh Malaysia.',
+  },
+  jobTitle: 'Freelance software and infrastructure developer',
+  languages: ['en', 'ms'],
+  areaServed: 'Malaysia',
   place: 'Subang Jaya',
   region: 'Selangor',
   country: 'MY',

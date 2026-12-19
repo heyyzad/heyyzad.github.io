@@ -22,7 +22,8 @@ On Windows, set `BASE_PATH` from PowerShell, not Git Bash: Git Bash turns `/port
 - `npx playwright test`: browser tests against `out/`. Use `--workers=2` on a machine short of memory.
 - `npm run check`: all of the above, plus `scripts/scan-public.mjs`, which looks for server addresses and login details before anything is published.
 - `npm run og`: redraws the link-preview pictures in `public/og/` from a build in `out/`.
+- `npm run icons`: redraws the PNG tab and home-screen icons from `public/icon.svg`.
 - `npm run test:perf`: scroll smoothness test.
 - `LIVE_URL=<address> npx playwright test live`: checks a published copy.
 
-Node 24.
+Node 24 (pinned in `.nvmrc` and `package.json` engines).

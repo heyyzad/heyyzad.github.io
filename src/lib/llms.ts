@@ -1,17 +1,13 @@
+import { ASSISTANTS } from '@/content/assistants';
+import { FAQ } from '@/content/faq';
 import { LANES } from '@/content/lanes';
 import { PROJECTS, projectName } from '@/content/projects';
 import { SITE } from '@/content/site';
 import type { Project } from '@/content/types';
 import { absoluteUrl, homeHref, projectHref } from './paths';
 
-const STATUS_NOTE = {
-  live: 'live site',
-  concept: 'self-initiated concept for a fictional business, not a client',
-  demo: 'working demo with sample data',
-} as const;
-
 function line(p: Project): string {
-  const note = p.type === 'public' ? STATUS_NOTE[p.status] : 'internal client system, client not named';
+  const note = p.type === 'public' ? ASSISTANTS.status[p.status] : ASSISTANTS.internal;
   const text = p.type === 'public' ? p.desc.en : p.goal.en;
   return `- [${projectName(p, 'en')}](${absoluteUrl(projectHref(p.slug, 'en'))}): ${p.kind.en} (${note}). ${text} Built with ${p.stack.join(', ')}.`;
 }
@@ -23,7 +19,7 @@ export function llmsText(): string {
   return [
     `# ${SITE.name}`,
     '',
-    `> Freelance software and infrastructure developer based in ${SITE.place}, ${SITE.region}, Malaysia. Builds websites and business systems, writes integration middleware in Go, and sets up and monitors the servers and virtual machines they run on.`,
+    `> ${ASSISTANTS.summary}`,
     '',
     `- English site: ${absoluteUrl(homeHref('en'))}`,
     `- Malay site: ${absoluteUrl(homeHref('ms'))}`,
@@ -44,5 +40,8 @@ export function llmsText(): string {
     '',
     ...internal.map(line),
     '',
+    '## Questions',
+    '',
+    ...FAQ.flatMap((f) => [`### ${f.q.en}`, '', f.a.en, '']),
   ].join('\n');
 }
