@@ -13,7 +13,8 @@ test.describe('published site', () => {
   test('every page answers, loads cleanly and stays out of search', async ({ page }) => {
     const problems: string[] = [];
     page.on('response', (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
-    page.on('requestfailed', (r) => problems.push(`failed ${r.url()} ${r.failure()?.errorText}`));
+    // ERR_ABORTED is the browser cancelling a picture download when the test moves to the next page.
+    page.on('requestfailed', (r) => r.failure()?.errorText !== 'net::ERR_ABORTED' && problems.push(`failed ${r.url()} ${r.failure()?.errorText}`));
     page.on('console', (m) => m.type() === 'error' && problems.push(`console: ${m.text().slice(0, 120)}`));
     page.on('pageerror', (e) => problems.push(`error: ${e.message.slice(0, 120)}`));
     for (const { locale, slug } of allPages()) {
