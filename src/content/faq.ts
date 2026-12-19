@@ -13,8 +13,8 @@ export const FAQ: readonly Faq[] = [
   {
     q: { en: 'Where are you based?', ms: 'Di manakah anda berpangkalan?' },
     a: {
-      en: `${SITE.place}, ${SITE.region}. I work with clients anywhere in Malaysia.`,
-      ms: `${SITE.place}, ${SITE.region}. Saya bekerja dengan klien di seluruh Malaysia.`,
+      en: `${SITE.place}, ${SITE.region}. I meet clients in person around the Klang Valley, and work remotely with clients elsewhere in Malaysia.`,
+      ms: `${SITE.place}, ${SITE.region}. Saya boleh berjumpa klien secara bersemuka di sekitar Lembah Klang, dan bekerja secara jarak jauh dengan klien di luar Lembah Klang.`,
     },
   },
   {
