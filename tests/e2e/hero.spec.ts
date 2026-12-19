@@ -97,6 +97,49 @@ test.describe('hero ring, desktop', () => {
   });
 });
 
+test.describe('hero ring, holding still for the visitor', () => {
+  test('it stays while the pointer is on "Open this site", so the click opens what the caption shows', async ({ page }) => {
+    await page.goto('./');
+    await settle(page);
+    await ringRest(page);
+    await page.hover('#openTop');
+    const before = await caption(page);
+    const href = await page.locator('#openTop').getAttribute('href');
+    await page.waitForTimeout(7000);
+    expect(await caption(page)).toBe(before);
+    expect(await page.locator('#openTop').getAttribute('href')).toBe(href);
+  });
+
+  test('it stays while the keyboard is on the ring', async ({ page }) => {
+    await page.goto('./');
+    await settle(page);
+    await ringRest(page);
+    await page.keyboard.press('Shift');
+    await page.focus('#scene');
+    expect(await page.evaluate(() => document.activeElement!.matches(':focus-visible'))).toBe(true);
+    const before = await caption(page);
+    await page.waitForTimeout(7000);
+    expect(await caption(page)).toBe(before);
+  });
+});
+
+test.describe('hero ring, reduced motion, desktop', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+  test('the mouse does not tilt the scene', async ({ page }) => {
+    await page.goto('./');
+    await settle(page);
+    const world = () => page.evaluate(() => document.querySelector<HTMLElement>('.world')!.style.transform);
+    const box = (await page.locator('#scene').boundingBox())!;
+    await page.mouse.move(box.x + 10, box.y + 10);
+    await page.waitForTimeout(300);
+    const a = await world();
+    await page.mouse.move(box.x + box.width - 10, box.y + box.height * 0.6, { steps: 8 });
+    await page.waitForTimeout(800);
+    expect(await world()).toBe(a);
+  });
+});
+
 test.describe('hero ring, phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 

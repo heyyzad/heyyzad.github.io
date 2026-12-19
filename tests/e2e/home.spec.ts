@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { settle } from './settle';
 
 const INTERNAL = [
   'servers-and-vms', 'server-care', 'rail-operations-dashboards', 'door-access-cctv-link',
@@ -89,4 +90,68 @@ test('in Malay every section speaks Malay', async ({ page }) => {
   await expect(page.locator('#contact .recruit')).toContainText('Untuk perekrut');
   await page.locator('#contact label', { hasText: 'Laman web' }).click();
   await expect(page.locator('#askMsg')).toHaveText('Salam Haizad, saya telah melihat portfolio anda. Saya ingin berbincang tentang projek laman web.');
+});
+
+test.describe('home page, quiet details', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+  test('the page glow is lit from the start, in the front project colour', async ({ page }) => {
+    await page.goto('./');
+    await settle(page);
+    const glow = await page.evaluate(() => {
+      const on = [...document.querySelectorAll('#bg .tl.on')].map((l) => getComputedStyle(l).getPropertyValue('--tint').trim());
+      return { on, front: getComputedStyle(document.getElementById('scene')!).getPropertyValue('--tint').trim() };
+    });
+    // One layer lit (two soft blobs), both in the front project colour.
+    expect(glow.on).toEqual([glow.front, glow.front]);
+  });
+});
+
+test('scrolling never asks the window for its width (a layout read on Android)', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { widthReads: number };
+    const own = Object.getOwnPropertyDescriptor(window, 'innerWidth')!;
+    w.widthReads = 0;
+    Object.defineProperty(window, 'innerWidth', {
+      configurable: true,
+      get() {
+        w.widthReads++;
+        return own.get!.call(window);
+      },
+    });
+  });
+  await page.goto('./');
+  await settle(page);
+  await page.waitForTimeout(300);
+  await page.evaluate(() => ((window as unknown as { widthReads: number }).widthReads = 0));
+  await page.mouse.move(640, 400);
+  for (let i = 0; i < 12; i++) {
+    await page.mouse.wheel(0, 600);
+    await page.waitForTimeout(60);
+  }
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => (window as unknown as { widthReads: number }).widthReads)).toBe(0);
+});
+
+test('arriving at a project row, the page does not pull back a visitor who has started scrolling', async ({ page }) => {
+  // Slow fonts: the second landing (once fonts are in) comes after the visitor has moved.
+  let release = () => {};
+  const held = new Promise<void>((r) => (release = r));
+  await page.route('**/*.woff2', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('./#more-server-care', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('.hero.is-live', { state: 'attached' });
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => document.fonts.status)).toBe('loading');
+  const landed = await page.evaluate(() => scrollY);
+  await page.mouse.move(640, 400);
+  await page.mouse.wheel(0, 700);
+  await page.waitForFunction((y) => scrollY > y + 300, landed);
+  release();
+  await page.waitForFunction(() => document.fonts.status === 'loaded', null, { timeout: 15_000 });
+  await page.waitForTimeout(600);
+  const top = await page.evaluate(() => document.getElementById('more-server-care')!.getBoundingClientRect().top);
+  expect(top).toBeLessThan(-300);
 });

@@ -72,7 +72,7 @@ for (const locale of ['en', 'ms'] as const) {
             if (!phone && got.status !== STATUS.concept[locale]) bad(p.slug, `status ${got.status}`);
           }
           const parts = await page.evaluate(() => ({
-            tabs: document.querySelectorAll('.v-tabs [role="tab"]').length,
+            tabs: document.querySelectorAll('.v-tabs button[aria-pressed]').length,
             dev: [...document.querySelectorAll<HTMLElement>('.v-dev button')].filter((b) => b.offsetParent).length,
             live: (() => {
               const a = document.querySelector<HTMLAnchorElement>('.v-live');
@@ -275,8 +275,11 @@ test('desktop and phone captures, and page tabs, switch the picture', async ({ p
   expect(await shown()).toMatch(/-d1\.webp$/);
   await page.click('.v-dev button:nth-child(2)');
   expect(await shown()).toMatch(/-m1\.webp$/);
-  await page.click('.v-tabs [role="tab"]:nth-child(2)');
-  await expect(page.locator('.v-tabs [role="tab"]:nth-child(2)')).toHaveAttribute('aria-selected', 'true');
+  // Toggle buttons, not tabs: tabs promise arrow keys, which here go to the next project.
+  expect(await page.locator('.v-tabs [role]').count()).toBe(0);
+  await page.click('.v-tabs button:nth-child(2)');
+  await expect(page.locator('.v-tabs button:nth-child(2)')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.v-tabs button:nth-child(1)')).toHaveAttribute('aria-pressed', 'false');
   expect(await shown()).not.toMatch(/-home-/);
 });
 
@@ -304,4 +307,47 @@ test('the first phone capture, the largest thing on a phone, loads at once and f
   expect(phone.slice(1).every((l) => l === 'lazy/auto')).toBe(true);
   // The desktop capture stays lazy: on a phone it is hidden and must not be fetched.
   expect((await loading('d')).every((l) => l === 'lazy/auto')).toBe(true);
+});
+
+test.describe('leaving a project page, twice in a row', () => {
+  for (const how of ['a double click on Close', 'Escape pressed twice'] as const) {
+    test(`${how} still lands on the home page, not before the site`, async ({ page }) => {
+      await page.goto('about:blank');
+      await page.goto('./');
+      await settle(page);
+      await page.evaluate(() => document.getElementById('more-server-care')!.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await page.click('#more-server-care a.row-b');
+      await expect(page).toHaveURL(/\/work\/server-care\/$/);
+      await live(page);
+      if (how === 'Escape pressed twice') {
+        // Both presses land before the page has changed (two quick presses).
+        await page.evaluate(() => {
+          for (let i = 0; i < 2; i++) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        });
+      } else await page.dblclick('.v-close');
+      await page.waitForTimeout(800);
+      expect(page.url()).not.toBe('about:blank');
+      await expect(page).toHaveURL((u) => !u.pathname.includes('/work/') && u.protocol === 'http:');
+    });
+  }
+});
+
+test.describe('arrow keys that belong to something else', () => {
+  test('Shift with an arrow stays on the project (text selection)', async ({ page }) => {
+    await page.goto('work/tingkap-travel/');
+    await live(page);
+    await page.keyboard.press('Shift+ArrowRight');
+    await page.waitForTimeout(400);
+    await expect(page).toHaveURL(/\/work\/tingkap-travel\/$/);
+  });
+
+  test('arrows in the screens gallery scroll it and stay on the project', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('work/permit-approval-system/');
+    await live(page);
+    await page.focus('.shots-g');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(400);
+    await expect(page).toHaveURL(/\/work\/permit-approval-system\/$/);
+  });
 });

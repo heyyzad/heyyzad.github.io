@@ -1,7 +1,7 @@
 /* What I do: on a phone a lane's list shows only while the lane is open; from
-   900px wide every list shows. Without scripts a lane cannot open, so every
-   list shows on phones too (has-js comes from the head script). */
-@media (max-width:899.98px){ .has-js .lane:not(.is-open) > .lane-list{ display:none } }
+   900px wide every list shows. A lane opens only once the app runs (app-ready,
+   set by HomeEffects), so until then, or if it never starts, every list shows. */
+@media (max-width:899.98px){ .app-ready .lane:not(.is-open) > .lane-list{ display:none } }
 @media (min-width:900px){ .lane-go{ display:none } }
 
 /* The mockup drew these as buttons; they are links to each project's own page now. */

@@ -1,3 +1,6 @@
 /* Until the ring's first frame places them, the devices would sit stacked in
-   the middle: keep them hidden. Without scripts (no has-js) they stay visible. */
-.has-js .hero:not(.is-live) .o-card,.has-js .hero:not(.is-live) .f-card{ opacity:0 }
+   the middle: keep them hidden. Without scripts (no has-js) they stay visible,
+   and if the app has not started 4 seconds in (an old phone that cannot run it,
+   a dropped download), they show as they would without scripts. */
+.has-js .hero:not(.is-live) .o-card,.has-js .hero:not(.is-live) .f-card{ opacity:0; animation:no-app 0s 4s forwards }
+@keyframes no-app{ to{ opacity:1 } }

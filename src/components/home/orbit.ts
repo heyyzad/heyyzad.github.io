@@ -6,6 +6,7 @@
 import { clamp } from '@/lib/format';
 import { WIDE } from '@/lib/media';
 import { onFrame } from './frame';
+import { watchHold } from './ring-hold';
 import { RingMotion } from './ring-motion';
 
 const RAD = Math.PI / 180;
@@ -225,9 +226,11 @@ export class Orbit {
     document.fonts?.ready.then(relayout);
     on(window, 'scroll', () => (this.hs = clamp(scrollY / (this.g.heroH * 0.9), 0, 1)), { passive: true });
 
-    // Mouse parallax.
+    this.off.push(watchHold(this.root, (held) => m.hold(held)));
+
+    // Mouse parallax (none with reduced motion).
     on(scene, 'pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType !== 'mouse' || this.opts.reduced) return;
       const r = scene.getBoundingClientRect();
       this.look.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
       this.look.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;

@@ -7,17 +7,28 @@ import { leaveHome, takeReturn } from '@/lib/return-home';
 
 const PROJECT = /\/work\/[^/]+\/$/;
 const PLACE = /^#(work|more)-[a-z0-9-]+$/;
+/** Signs that the visitor has taken over the scrolling. */
+const MOVES = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
 
 export function startArrival(): () => void {
   let frame = 0;
+  let unwatch = () => {};
   const y = takeReturn();
   if (y !== null) {
     frame = requestAnimationFrame(() => scrollTo({ top: y, behavior: 'instant' }));
   } else if (PLACE.test(location.hash)) {
     const go = () => document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start', behavior: 'instant' });
     go();
-    // Fonts change the height of everything above; land again once they are in.
-    document.fonts?.ready.then(go);
+    // Fonts change the height of everything above: land again once they are in,
+    // unless the visitor has started moving (the page never scrolls by itself).
+    let moved = false;
+    const onMove = () => (moved = true);
+    MOVES.forEach((t) => addEventListener(t, onMove, { passive: true }));
+    unwatch = () => MOVES.forEach((t) => removeEventListener(t, onMove));
+    document.fonts?.ready.then(() => {
+      unwatch();
+      if (!moved) go();
+    });
   }
 
   const onClick = (e: MouseEvent) => {
@@ -28,6 +39,7 @@ export function startArrival(): () => void {
   document.addEventListener('click', onClick, true);
   return () => {
     cancelAnimationFrame(frame);
+    unwatch();
     document.removeEventListener('click', onClick, true);
   };
 }

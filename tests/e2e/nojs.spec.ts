@@ -42,3 +42,22 @@ for (const [label, viewport] of [
     }
   });
 }
+
+// The head script runs but the app never starts: an old phone that cannot run
+// the bundle, or a connection that drops it. The page must read as without JavaScript.
+test.describe('scripts fail to load, phone', () => {
+  test.use({ javaScriptEnabled: true, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  for (const locale of ['en', 'ms'] as const) {
+    test(`${locale} home still shows every project, and the hero devices appear`, async ({ page }) => {
+      await page.route('**/_next/static/chunks/**/*.js', (route) => route.abort());
+      await page.goto(home(locale));
+      const text = flat(await page.evaluate(() => document.body.innerText));
+      const missing = PROJECTS.map((p) => projectName(p, locale)).filter((n) => !text.includes(flat(n)));
+      expect(missing).toEqual([]);
+      await expect(page.locator('#waLink')).toBeVisible();
+      // The ring never starts, so after a short wait the devices show as they are.
+      await expect.poll(() => page.evaluate(() => getComputedStyle(document.querySelector('.o-card')!).opacity), { timeout: 10_000 }).toBe('1');
+    });
+  }
+});

@@ -30,6 +30,7 @@ export class RingMotion {
   private idle = -1;
   private glide: Glide | null = null;
   private drag: { rot0: number } | null = null;
+  private held = false;
 
   constructor(readonly count: number, readonly reduced: boolean) {
     this.stepAngle = 360 / count;
@@ -78,6 +79,11 @@ export class RingMotion {
   step(dir: 1 | -1) {
     const base = this.target ?? this.nearest(this.rot);
     this.target = base - dir * this.stepAngle;
+  }
+
+  /** Held, it never moves on by itself (arrows and drags still turn it); let go, it waits the full pause again. */
+  hold(on: boolean) {
+    this.held = on;
   }
 
   snap() {
@@ -137,6 +143,8 @@ export class RingMotion {
           this.glide = null;
           this.idle = now;
         }
+      } else if (this.held) {
+        this.idle = now;
       } else if (!this.reduced && this.introDone && now - this.idle > IDLE) {
         this.glide = { from: this.rot, to: this.nearest(this.rot) - this.stepAngle, t0: now };
       }

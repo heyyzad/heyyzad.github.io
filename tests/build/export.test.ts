@@ -41,6 +41,21 @@ describe.each(BUILDS)('static export in $dir', ({ dir, base }) => {
     expect(exists(dir, 'ms/__next.!KG1zKQ.ms.__PAGE__.txt')).toBe(true);
   });
 
+  it('forwards old mockup links (/#tingkap) to the project pages at this base path', () => {
+    // Runs the built page's own head script (not the copy inside Next's page data) against a pretend address.
+    const go = (file: string, pathname: string, hash: string) => {
+      const scripts = [...read(dir, file).matchAll(/<script>([^<]*)<\/script>/g)].map((m) => m[1]).filter((js) => js.includes('location.replace') && !js.includes('self.__next_f'));
+      expect(scripts).toHaveLength(1);
+      let to: string | null = null;
+      new Function('location', scripts[0])({ pathname, hash, replace: (u: string) => (to = u) });
+      return to;
+    };
+    expect(go('index.html', `${base}/`, '#tingkap')).toBe(`${base}/work/tingkap-travel/`);
+    expect(go('index.html', `${base}/`, '#care')).toBe(`${base}/work/server-care/`);
+    expect(go('ms/index.html', `${base}/ms/`, '#wakaf')).toBe(`${base}/ms/work/global-wakaf/`);
+    expect(go('index.html', `${base}/`, '#work')).toBe(null);
+  });
+
   it('is not indexable unless SITE_INDEX=1', () => {
     expect(read(dir, 'index.html')).toMatch(/<meta name="robots" content="[^"]*noindex/);
   });

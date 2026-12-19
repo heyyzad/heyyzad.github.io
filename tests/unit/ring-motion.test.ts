@@ -79,6 +79,26 @@ describe('RingMotion', () => {
     expect(m.rot).toBe(-60);
   });
 
+  it('held (pointer on its buttons, keyboard in the hero), it stays, then waits the full 4 seconds after release', () => {
+    const [m, t] = settled();
+    m.hold(true);
+    const later = run(m, 8, t);
+    expect(m.front()).toBe(0);
+    m.hold(false);
+    const soon = run(m, 3.5, later);
+    expect(m.front()).toBe(0);
+    run(m, 2.5, soon);
+    expect(m.front()).toBe(1);
+  });
+
+  it('held, the arrows still turn it', () => {
+    const [m, t] = settled();
+    m.hold(true);
+    m.step(1);
+    run(m, 1.2, t);
+    expect(m.front()).toBe(1);
+  });
+
   it('with reduced motion it never moves on its own', () => {
     const [m, t] = settled(true);
     run(m, 10, t);

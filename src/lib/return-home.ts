@@ -5,10 +5,23 @@
 // would lead nowhere). After a reload Close falls back to the project's place.
 
 let mark: number | null = null;
+let leaving = false;
 
 /** The visitor is leaving the home page for a project, from this scroll position. */
 export function leaveHome(y: number) {
   mark = y;
+  leaving = false;
+}
+
+/**
+ * Close or Escape on a project page: true the first time, false for a second
+ * press before the home page is back (a double click would otherwise go back
+ * twice, out of the site).
+ */
+export function startLeaving(): boolean {
+  if (leaving) return false;
+  leaving = true;
+  return true;
 }
 
 export function cameFromHome(): boolean {
@@ -19,5 +32,6 @@ export function cameFromHome(): boolean {
 export function takeReturn(): number | null {
   const y = mark;
   mark = null;
+  leaving = false;
   return y;
 }

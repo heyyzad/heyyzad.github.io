@@ -18,6 +18,8 @@ export type BarText = {
 };
 
 type Geometry = {
+  /** Window width, read here so scroll frames never ask (on Android that forces a layout). */
+  w: number;
   barH: number;
   heroH: number;
   maxScroll: number;
@@ -61,6 +63,8 @@ export class HomeScroll {
       }),
     );
     this.update();
+    // The ring may have set its colour before this listened: light the glow now.
+    this.paintTint();
   }
 
   /** Reads the layout. Never called from the scroll handler. */
@@ -69,6 +73,7 @@ export class HomeScroll {
     const shout = this.$('#shoutO');
     const steps = this.$<HTMLElement>('#stepsWrap');
     this.geo = {
+      w: innerWidth,
       barH: this.$<HTMLElement>('.bar')?.offsetHeight ?? 48,
       heroH: this.$<HTMLElement>('#top')?.offsetHeight ?? innerHeight,
       maxScroll: document.documentElement.scrollHeight - innerHeight,
@@ -87,7 +92,7 @@ export class HomeScroll {
     };
   }
 
-  /** Runs once per frame while scrolling. Reads only scrollY and innerHeight. */
+  /** Runs once per frame while scrolling. Reads only scrollY and innerHeight (width comes from measure). */
   update() {
     this.frame = 0;
     const y = scrollY;
@@ -122,7 +127,7 @@ export class HomeScroll {
 
     const wrap = this.$<HTMLElement>('#stepsWrap');
     if (wrap && g.steps) {
-      const big = innerWidth >= 900;
+      const big = g.w >= 900;
       const top = g.steps.top - y;
       const p = this.reduced ? 1 : big ? clamp((vh * 0.85 - top) / (vh * 0.5), 0, 1) : clamp((vh * 0.72 - top) / g.steps.height, 0, 1);
       wrap.style.setProperty('--p', p.toFixed(3));
@@ -137,9 +142,10 @@ export class HomeScroll {
     if (!label) return;
     const t = this.text;
     const s = this.section;
+    const w = this.geo.w;
     const text =
       s === 'top'
-        ? innerWidth >= 1200 ? t.who : innerWidth >= 1024 ? t.whoShort : t.menu
+        ? w >= 1200 ? t.who : w >= 1024 ? t.whoShort : t.menu
         : s === 'work'
           ? `${t.work} ${pad2(homeState.reelIndex + 1)}/${pad2(t.workCount)}`
           : t.labels[s];
