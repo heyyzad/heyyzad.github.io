@@ -59,3 +59,12 @@ describe('scan-public', () => {
     expect(r.stdout).toMatch(/f\.js:1 word/);
   });
 });
+
+describe('scan-public run on . (from inside the folder)', () => {
+  it('still reads framework bundles as bundles, so their field names pass', () => {
+    const dir = folder({ '_next/static/chunks/a.js': 's.pass' + 'word=r.pass' + 'word,{pass' + 'word:!0}' });
+    const out = spawnSync(process.execPath, [path.resolve('scripts/scan-public.mjs'), '.'], { cwd: dir, encoding: 'utf8' });
+    expect(out.stdout).toContain('scan-public: clean');
+    expect(out.status).toBe(0);
+  });
+});

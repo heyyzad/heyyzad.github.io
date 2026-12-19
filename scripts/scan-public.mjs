@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE } from '../src/content/site.ts';
 
 /** Framework code bundled into the export: names like "password" are part of it, so only assigned values count there. */
-const isBundle = (file) => /[\\/]_next[\\/]static[\\/].*\.js$/.test(file);
+const isBundle = (file) => /(?:^|[\\/])_next[\\/]static[\\/].*\.js$/.test(file);
 
 const WORDS = 'pass' + 'word|secret|api[_-]?key|bearer';
 const RULES = [
