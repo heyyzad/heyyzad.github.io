@@ -45,3 +45,32 @@ describe('inlineJson', () => {
     expect(JSON.parse(out)).toEqual({ k: '</script><script>alert(1)</script>' });
   });
 });
+
+describe('previewForwardScript (on the not-found page)', () => {
+  const go = (script: string, pathname: string, hash = '', search = '') => {
+    let to: string | null = null;
+    new Function('location', script)({ pathname, hash, search, replace: (u: string) => (to = u) });
+    return to;
+  };
+
+  it('on the real site, sends a link to the old preview to the same page at the root', async () => {
+    const { previewForwardScript } = await import('@/lib/forward-script');
+    const s = previewForwardScript('');
+    expect(go(s, '/portfolio/')).toBe('/');
+    expect(go(s, '/portfolio')).toBe('/');
+    expect(go(s, '/portfolio/ms/work/server-care/', '#x', '?a=1')).toBe('/ms/work/server-care/?a=1#x');
+    expect(go(s, '/portfolio/index.html')).toBe('/index.html');
+  });
+
+  it('leaves every other missing address on the not-found page', async () => {
+    const { previewForwardScript } = await import('@/lib/forward-script');
+    const s = previewForwardScript('');
+    expect(go(s, '/work/no-such-thing/')).toBeNull();
+    expect(go(s, '/portfolios/')).toBeNull();
+  });
+
+  it('is left out of a build that itself lives under /portfolio', async () => {
+    const { previewForwardScript } = await import('@/lib/forward-script');
+    expect(previewForwardScript('/portfolio')).toBe('');
+  });
+});

@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: `${UI.nfTitle.en} | ${SITE.name}` };
  */
 export default function GlobalNotFound() {
   return (
-    <Document locale="en">
+    <Document locale="en" notFound>
       <main className="nf">
         <p className="nf-code">404 · {SITE.name}</p>
         <h1>{UI.nfTitle.en}</h1>

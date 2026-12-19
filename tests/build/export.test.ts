@@ -60,3 +60,17 @@ describe.each(BUILDS)('static export in $dir', ({ dir, base }) => {
     expect(read(dir, 'index.html')).toMatch(/<meta name="robots" content="[^"]*noindex/);
   });
 });
+
+describe('links to the old preview address', () => {
+  it('the root build sends /portfolio/... from its not-found page to the same page at the root', () => {
+    expect(read('out-root', '404.html')).toContain("o=\"/portfolio\"");
+  });
+
+  it('the /portfolio build has no such forward (it lives there itself)', () => {
+    expect(read('out-base', '404.html')).not.toContain("o=\"/portfolio\"");
+  });
+
+  it('only the not-found page carries it', () => {
+    expect(read('out-root', 'index.html')).not.toContain("o=\"/portfolio\"");
+  });
+});
