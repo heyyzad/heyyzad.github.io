@@ -24,6 +24,10 @@ On Windows, set `BASE_PATH` from PowerShell, not Git Bash: Git Bash turns `/port
 - `npm run og`: redraws the link-preview pictures in `public/og/` from a build in `out/`.
 - `npm run icons`: redraws the PNG tab and home-screen icons from `public/icon.svg`.
 - `npm run test:perf`: scroll smoothness test.
-- `LIVE_URL=<address> npx playwright test live`: checks a published copy.
+- `LIVE_URL=<address> npx playwright test live`: checks a published copy that is hidden from search (the preview). For the real site add `LIVE_INDEXED=1`.
 
 Node 24 (pinned in `.nvmrc` and `package.json` engines).
+
+## Publishing
+
+Every push to `main` runs `.github/workflows/pages.yml`: the full check, then a build at the site root with `SITE_INDEX=1`, published to GitHub Pages (the repository's Pages source is set to GitHub Actions).
