@@ -9,7 +9,10 @@ test('fonts come from the site', async ({ page }) => {
   const loaded = await page.evaluate(async () => {
     const css = getComputedStyle(document.documentElement);
     const faces = ['--face-display', '--face-text', '--face-mono'].map((v) => css.getPropertyValue(v).trim());
-    const counts = await Promise.all(faces.map(async (f) => (await document.fonts.load(`800 40px ${f}`)).length));
+    // Only the site's own font, the first in each list: the fallback after it is the computer's Arial,
+    // which Linux machines do not have (loading it there fails, harmlessly for visitors).
+    const own = faces.map((f) => f.split(',')[0].trim());
+    const counts = await Promise.all(own.map(async (f) => (await document.fonts.load(`800 40px ${f}`)).length));
     return { faces, counts };
   });
   expect(loaded.faces.every(Boolean)).toBe(true);
